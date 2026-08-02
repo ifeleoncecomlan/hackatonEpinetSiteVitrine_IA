@@ -17,6 +17,7 @@ import { SECTION_LABELS, visibleSections, type SectionKey, type SiteSchema } fro
 
 import { ServiceIcon, SiteMedia } from '@/components/preview/media';
 import { cn } from '@/lib/cn';
+import { formatDayDate, formatLongDate } from '@/lib/format';
 
 /**
  * Rendu du site généré, à l'intérieur du dashboard.
@@ -388,15 +389,28 @@ function TeamSectionView({ site }: { site: SiteSchema }) {
   );
 }
 
-function useCountdown(target?: string) {
-  const [now, setNow] = React.useState(() => Date.now());
+const COUNTDOWN_UNITS = ['jours', 'heures', 'minutes', 'secondes'] as const;
+
+/**
+ * Temps restant avant la date cible.
+ *
+ * Renvoie `null` tant que le composant n'est pas monté : « maintenant » n'a
+ * pas la même valeur au rendu serveur et à l'hydratation, et une seconde
+ * d'écart suffirait à faire diverger le HTML. Les chiffres n'apparaissent
+ * donc qu'après montage — le gabarit, lui, est rendu tout de suite pour que
+ * rien ne bouge à l'écran.
+ */
+function useCountdown(target?: string): Record<(typeof COUNTDOWN_UNITS)[number], number> | null {
+  const [now, setNow] = React.useState<number | null>(null);
 
   React.useEffect(() => {
+    setNow(Date.now());
     const id = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(id);
   }, []);
 
-  if (!target) return null;
+  if (!target || now === null) return null;
+
   const diff = Math.max(0, new Date(target).getTime() - now);
   return {
     jours: Math.floor(diff / 864e5),
@@ -422,23 +436,19 @@ function CountdownSectionView({ site }: { site: SiteSchema }) {
         {countdown.label || "L'événement commence dans"}
       </p>
       <div className="mt-4 flex items-start justify-center gap-[3cqw]">
-        {remaining ? (
-          Object.entries(remaining).map(([unit, value]) => (
-            <div key={unit}>
-              <p
-                className="text-[clamp(1.4rem,4cqw,2.6rem)] leading-none font-medium text-white tabular-nums"
-                style={{ fontFamily: 'var(--site-font-heading)' }}
-              >
-                {String(value).padStart(2, '0')}
-              </p>
-              <p className="mt-1.5 text-[clamp(0.55rem,1cqw,0.68rem)] tracking-[0.14em] text-white/60 uppercase">
-                {unit}
-              </p>
-            </div>
-          ))
-        ) : (
-          <p className="text-sm text-white/70">Date à définir</p>
-        )}
+        {COUNTDOWN_UNITS.map((unit) => (
+          <div key={unit}>
+            <p
+              className="text-[clamp(1.4rem,4cqw,2.6rem)] leading-none font-medium text-white tabular-nums"
+              style={{ fontFamily: 'var(--site-font-heading)' }}
+            >
+              {remaining ? String(remaining[unit]).padStart(2, '0') : '--'}
+            </p>
+            <p className="mt-1.5 text-[clamp(0.55rem,1cqw,0.68rem)] tracking-[0.14em] text-white/60 uppercase">
+              {unit}
+            </p>
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -460,11 +470,7 @@ function ProgramSectionView({ site }: { site: SiteSchema }) {
               style={{ fontFamily: 'var(--site-font-body)', color: 'var(--site-primary)' }}
             >
               {day.label ? `${day.label} — ` : ''}
-              {new Date(day.date).toLocaleDateString('fr-FR', {
-                weekday: 'long',
-                day: 'numeric',
-                month: 'long',
-              })}
+              {formatDayDate(day.date)}
             </p>
             <ol className="border-l pl-[2.5cqw]" style={{ borderColor: 'var(--site-line)' }}>
               {day.items.map((item, itemIndex) => (
@@ -566,12 +572,7 @@ function OfferSectionView({ site }: { site: SiteSchema }) {
             className="mt-3 text-[clamp(0.62rem,1.15cqw,0.74rem)] opacity-55"
             style={{ fontFamily: 'var(--site-font-body)', color: 'var(--site-ink)' }}
           >
-            Jusqu&apos;au{' '}
-            {new Date(offer.deadline).toLocaleDateString('fr-FR', {
-              day: 'numeric',
-              month: 'long',
-              year: 'numeric',
-            })}
+            Jusqu&apos;au {formatLongDate(offer.deadline)}
           </p>
         )}
       </div>

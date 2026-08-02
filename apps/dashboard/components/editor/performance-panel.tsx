@@ -8,6 +8,7 @@ import type { SiteSchema } from '@svia/schema';
 import { Button } from '@/components/ui/button';
 import { ScoreGauge } from '@/components/ui/score-gauge';
 import { cn } from '@/lib/cn';
+import { formatDateTime } from '@/lib/format';
 import { auditForLighthouse } from '@/lib/validate';
 
 /** Seuils Core Web Vitals officiels de Google. */
@@ -107,14 +108,7 @@ export function PerformancePanel({
 
         {performance?.lastCheckedAt && (
           <p className="mt-3 text-center text-[11px] text-ink-3">
-            Mesuré le{' '}
-            {new Date(performance.lastCheckedAt).toLocaleString('fr-FR', {
-              day: 'numeric',
-              month: 'short',
-              hour: '2-digit',
-              minute: '2-digit',
-            })}{' '}
-            via PageSpeed Insights
+            Mesuré le {formatDateTime(performance.lastCheckedAt)} via PageSpeed Insights
           </p>
         )}
       </div>

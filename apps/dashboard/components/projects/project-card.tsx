@@ -14,6 +14,7 @@ import { Dialog } from '@/components/ui/dialog';
 import { ScoreBar } from '@/components/ui/score-gauge';
 import { useToast } from '@/components/ui/toast';
 import { cn } from '@/lib/cn';
+import { formatRelative, formatShortDate, useMounted } from '@/lib/format';
 import { deleteProject, duplicateProject } from '@/lib/store';
 
 const STATUS: Record<string, { label: string; tone: 'neutral' | 'accent' | 'ok' | 'warn' | 'danger' }> = {
@@ -24,21 +25,12 @@ const STATUS: Record<string, { label: string; tone: 'neutral' | 'accent' | 'ok' 
   failed: { label: 'Échec', tone: 'danger' },
 };
 
-function relativeDate(iso?: string): string {
-  if (!iso) return '—';
-  const diff = Date.now() - new Date(iso).getTime();
-  const minutes = Math.round(diff / 6e4);
-  if (minutes < 1) return "à l'instant";
-  if (minutes < 60) return `il y a ${minutes} min`;
-  const hours = Math.round(minutes / 60);
-  if (hours < 24) return `il y a ${hours} h`;
-  const days = Math.round(hours / 24);
-  if (days < 31) return `il y a ${days} j`;
-  return new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
-}
-
 export function ProjectCard({ site }: { site: SiteSchema }) {
   const { push } = useToast();
+  // « il y a 3 min » dépend de l'instant du rendu : calculé sur le serveur
+  // puis recalculé à l'hydratation, il peut changer entre les deux. On
+  // affiche donc la date absolue jusqu'au montage, puis le relatif.
+  const mounted = useMounted();
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [confirmDelete, setConfirmDelete] = React.useState(false);
   const menuRef = React.useRef<HTMLDivElement>(null);
@@ -159,7 +151,13 @@ export function ProjectCard({ site }: { site: SiteSchema }) {
               />
               {status.label}
             </Badge>
-            <span className="text-[11px] text-ink-3">{relativeDate(site.updatedAt)}</span>
+            <span className="text-[11px] text-ink-3">
+              {!site.updatedAt
+                ? '—'
+                : mounted
+                  ? formatRelative(site.updatedAt)
+                  : formatShortDate(site.updatedAt)}
+            </span>
           </div>
         </div>
       </Card>
