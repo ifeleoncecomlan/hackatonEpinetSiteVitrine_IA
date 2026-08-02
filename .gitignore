@@ -10,6 +10,9 @@ dist/
 build/
 *.tsbuildinfo
 
+# régénéré par Next à chaque `next dev` / `next build`
+next-env.d.ts
+
 # environnement — jamais de vraies clés dans le dépôt
 .env
 .env.local
