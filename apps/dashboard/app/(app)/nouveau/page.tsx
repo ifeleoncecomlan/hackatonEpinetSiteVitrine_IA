@@ -29,9 +29,11 @@ import { TemplateCard } from '@/components/templates/template-card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Field, Input, Textarea } from '@/components/ui/field';
+import { ImageDrop, UploadedPreview } from '@/components/ui/image-drop';
 import { PageHeader } from '@/components/ui/misc';
 import { useToast } from '@/components/ui/toast';
 import { extractStyleFromUrl, generateSite } from '@/lib/api';
+import { makeProjectId } from '@/lib/generate';
 import {
   SECTOR_SUGGESTIONS,
   TONES,
@@ -97,9 +99,24 @@ function Stepper({ current }: { current: number }) {
   );
 }
 
+/**
+ * Dossier de destination des images déposées avant que le projet existe.
+ *
+ * `makeProjectId()` tire au sort : l'appeler pendant le rendu donnerait une
+ * valeur au serveur et une autre à l'hydratation. On rend donc une constante
+ * jusqu'au montage — aucun téléversement ne peut avoir lieu avant, puisqu'il
+ * faut d'abord un clic.
+ */
+function useDraftProjectId(): string {
+  const [id, setId] = React.useState('proj_draft');
+  React.useEffect(() => setId(makeProjectId()), []);
+  return id;
+}
+
 export default function NewSitePage() {
   const router = useRouter();
   const { push } = useToast();
+  const draftProjectId = useDraftProjectId();
 
   const [step, setStep] = React.useState(0);
   const [brief, setBrief] = React.useState<Brief>(emptyBrief);
@@ -532,18 +549,71 @@ export default function NewSitePage() {
               </Field>
             </div>
 
-            <Field
-              label="Logo"
-              htmlFor="logo"
-              help="Optionnel. En production, le fichier part dans Supabase Storage ; ici, collez simplement une URL."
-            >
-              <Input
-                id="logo"
-                value={brief.logoUrl ?? ''}
-                onChange={(event) => patch({ logoUrl: event.target.value || null })}
-                placeholder="https://…/logo.webp"
-              />
-            </Field>
+            <div className="grid gap-5 sm:grid-cols-[minmax(0,14rem)_1fr]">
+              <div className="flex flex-col gap-1.5">
+                <span className="text-[13px] font-medium text-ink">Logo</span>
+                {brief.logoUrl ? (
+                  <UploadedPreview
+                    url={brief.logoUrl}
+                    alt="Logo"
+                    onRemove={() => patch({ logoUrl: null })}
+                  />
+                ) : null}
+                <ImageDrop
+                  compact
+                  projectId={draftProjectId}
+                  label={brief.logoUrl ? 'Remplacer' : 'Choisir un logo'}
+                  onUploaded={([result]) => result && patch({ logoUrl: result.url })}
+                />
+                <p className="text-[12px] leading-relaxed text-ink-3">Optionnel.</p>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="text-[13px] font-medium text-ink">Vos photos</span>
+                  <span className="text-[11px] text-ink-3">
+                    {brief.photos.length > 0
+                      ? `${brief.photos.length} photo${brief.photos.length > 1 ? 's' : ''}`
+                      : 'facultatif'}
+                  </span>
+                </div>
+
+                {brief.photos.length > 0 && (
+                  <div className="grid grid-cols-3 gap-2">
+                    {brief.photos.map((photo, index) => (
+                      <UploadedPreview
+                        key={photo.url.slice(-32) + index}
+                        url={photo.url}
+                        alt={photo.alt}
+                        onRemove={() =>
+                          patch({ photos: brief.photos.filter((_, i) => i !== index) })
+                        }
+                      />
+                    ))}
+                  </div>
+                )}
+
+                <ImageDrop
+                  multiple
+                  projectId={draftProjectId}
+                  label="Ajouter mes photos"
+                  hint="Plusieurs à la fois. Elles sont réduites avant envoi."
+                  onUploaded={(results) =>
+                    patch({
+                      photos: [
+                        ...brief.photos,
+                        ...results.map((result) => ({ url: result.url, alt: '' })),
+                      ],
+                    })
+                  }
+                />
+                <p className="text-[12px] leading-relaxed text-ink-3">
+                  La première illustre l&apos;accueil, les suivantes remplissent la galerie. Sans
+                  photo, des images de banque sont choisies à partir de votre secteur — vous pourrez
+                  les remplacer à tout moment dans l&apos;éditeur.
+                </p>
+              </div>
+            </div>
           </div>
         )}
       </div>

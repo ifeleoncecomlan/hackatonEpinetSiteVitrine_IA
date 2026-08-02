@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import { StorageWarning } from '@/components/app-shell/storage-warning';
 import { StoreHydrator } from '@/components/app-shell/store-hydrator';
 
 /**
@@ -13,6 +14,7 @@ export default function EditorLayout({ children }: { children: React.ReactNode }
   return (
     <>
       <StoreHydrator />
+      <StorageWarning />
       {children}
     </>
   );

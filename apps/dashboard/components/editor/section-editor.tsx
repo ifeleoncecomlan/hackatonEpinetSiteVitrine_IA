@@ -6,8 +6,8 @@ import * as React from 'react';
 import { SECTION_LABELS, type SectionKey, type SiteSchema, type SiteSections } from '@svia/schema';
 
 import { SERVICE_ICON_NAMES } from '@/components/preview/media';
-import { Button } from '@/components/ui/button';
 import { Field, Input, Select, Textarea } from '@/components/ui/field';
+import { ImageDrop, UploadedPreview } from '@/components/ui/image-drop';
 import { cn } from '@/lib/cn';
 
 /**
@@ -75,64 +75,104 @@ function AddButton({ onClick, children }: { onClick: () => void; children: React
   );
 }
 
-/** Champs d'une image du schéma — URL, mots-clés Unsplash, texte alternatif. */
+/**
+ * Champs d'une image du schéma.
+ *
+ * Deux provenances possibles, et la photo de l'utilisateur passe en premier :
+ * c'est elle qui fait la valeur d'un site vitrine d'artisan. La banque
+ * d'images ne sert qu'à combler ce qu'il n'a pas photographié.
+ */
 function ImageFields({
   image,
   onChange,
   label = 'Image',
+  projectId,
+  fieldId,
 }: {
   image: NonNullable<SiteSections['hero']>['image'];
   onChange: (next: NonNullable<NonNullable<SiteSections['hero']>['image']>) => void;
   label?: string;
+  projectId: string;
+  fieldId: string;
 }) {
-  const current = image ?? { source: 'unsplash' as const, query: '', url: null, alt: '' };
+  const current = image ?? { source: 'user_upload' as const, query: '', url: null, alt: '' };
+  const [showUrlInput, setShowUrlInput] = React.useState(false);
 
   return (
     <Group title={label}>
-      <Field label="Source" htmlFor={`${label}-source`}>
+      <Field label="Provenance" htmlFor={`${fieldId}-source`}>
         <Select
-          id={`${label}-source`}
+          id={`${fieldId}-source`}
           value={current.source}
           onChange={(event) =>
             onChange({ ...current, source: event.target.value as 'unsplash' | 'user_upload' })
           }
         >
+          <option value="user_upload">Ma photo</option>
           <option value="unsplash">Banque d&apos;images (Unsplash)</option>
-          <option value="user_upload">Fichier fourni</option>
         </Select>
       </Field>
 
-      {current.source === 'unsplash' ? (
+      {current.source === 'user_upload' ? (
+        <div className="flex flex-col gap-2">
+          {current.url && (
+            <UploadedPreview
+              url={current.url}
+              alt={current.alt}
+              onRemove={() => onChange({ ...current, url: null })}
+            />
+          )}
+
+          <ImageDrop
+            compact
+            projectId={projectId}
+            label={current.url ? 'Remplacer la photo' : 'Choisir une photo'}
+            onUploaded={([result]) => {
+              if (result) onChange({ ...current, source: 'user_upload', url: result.url });
+            }}
+          />
+
+          {showUrlInput ? (
+            <Field label="…ou une URL déjà en ligne" htmlFor={`${fieldId}-url`}>
+              <Input
+                id={`${fieldId}-url`}
+                value={current.url ?? ''}
+                onChange={(event) => onChange({ ...current, url: event.target.value || null })}
+                placeholder="https://…/photo.webp"
+              />
+            </Field>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setShowUrlInput(true)}
+              className="self-start text-[11.5px] text-ink-3 underline-offset-2 transition-colors hover:text-accent hover:underline"
+            >
+              La photo est déjà en ligne ? Coller une URL
+            </button>
+          )}
+        </div>
+      ) : (
         <Field
           label="Mots-clés"
-          htmlFor={`${label}-query`}
+          htmlFor={`${fieldId}-query`}
           help="En anglais : ce sont eux qui sont envoyés à l'API Unsplash."
         >
           <Input
-            id={`${label}-query`}
+            id={`${fieldId}-query`}
             value={current.query ?? ''}
             onChange={(event) => onChange({ ...current, query: event.target.value })}
             placeholder="artisan wood workshop"
-          />
-        </Field>
-      ) : (
-        <Field label="URL du fichier" htmlFor={`${label}-url`}>
-          <Input
-            id={`${label}-url`}
-            value={current.url ?? ''}
-            onChange={(event) => onChange({ ...current, url: event.target.value || null })}
-            placeholder="https://…/photo.webp"
           />
         </Field>
       )}
 
       <Field
         label="Texte alternatif"
-        htmlFor={`${label}-alt`}
+        htmlFor={`${fieldId}-alt`}
         help="Décrit l'image aux lecteurs d'écran. Son absence coûte directement des points d'accessibilité Lighthouse."
       >
         <Input
-          id={`${label}-alt`}
+          id={`${fieldId}-alt`}
           value={current.alt ?? ''}
           onChange={(event) => onChange({ ...current, alt: event.target.value })}
           placeholder="Atelier de menuiserie avec établi"
@@ -204,6 +244,8 @@ export function SectionEditor({
             image={hero.image}
             onChange={(next) => patch((draft) => void ((draft.hero ??= {}).image = next))}
             label="Image d'accueil"
+            projectId={site.projectId}
+            fieldId="hero-image"
           />
         </div>
       );
@@ -272,6 +314,8 @@ export function SectionEditor({
             image={about.image}
             onChange={(next) => patch((draft) => void ((draft.about ??= {}).image = next))}
             label="Illustration"
+            projectId={site.projectId}
+            fieldId="about-image"
           />
         </div>
       );
@@ -391,6 +435,33 @@ export function SectionEditor({
           </div>
 
           <Group title={`Images (${gallery.images?.length ?? 0})`}>
+            {/* La galerie est LA section où l'utilisateur apporte ses propres
+                photos, souvent une dizaine d'un coup. Le dépôt multiple passe
+                donc avant tout le reste, et chaque photo n'est dépliée que si
+                on veut en régler le détail. */}
+            <ImageDrop
+              multiple
+              projectId={site.projectId}
+              label="Ajouter mes photos"
+              hint="Plusieurs à la fois. Cliquez, glissez, ou collez (Ctrl+V)."
+              onUploaded={(results) =>
+                patch((draft) => {
+                  const target = (draft.gallery ??= {});
+                  const images = (target.images ??= []);
+                  for (const result of results) {
+                    images.push({ source: 'user_upload', query: null, url: result.url, alt: '' });
+                  }
+                })
+              }
+            />
+
+            {(gallery.images ?? []).some((image) => image?.url && !image.alt) && (
+              <p className="rounded-md border border-warn/25 bg-warn/8 p-2.5 text-[12px] leading-relaxed text-ink-2">
+                Certaines photos n&apos;ont pas de texte alternatif. Décrivez-les ci-dessous : c&apos;est
+                ce qui fait la différence entre 94 et 100 en accessibilité.
+              </p>
+            )}
+
             {(gallery.images ?? []).map((image, index) => (
               <RepeatItem
                 key={index}
@@ -401,9 +472,12 @@ export function SectionEditor({
                   image={image}
                   onChange={(next) => patch((draft) => void (draft.gallery!.images![index] = next))}
                   label={`Image ${index + 1}`}
+                  projectId={site.projectId}
+                  fieldId={`gallery-image-${index}`}
                 />
               </RepeatItem>
             ))}
+
             <AddButton
               onClick={() =>
                 patch((draft) => {
@@ -412,7 +486,7 @@ export function SectionEditor({
                 })
               }
             >
-              Ajouter une image
+              Ajouter une image de banque
             </AddButton>
           </Group>
         </div>
@@ -547,6 +621,8 @@ export function SectionEditor({
                   image={member.image}
                   onChange={(next) => patch((draft) => void (draft.team!.members![index].image = next))}
                   label={`Photo — ${member.name || index + 1}`}
+                  projectId={site.projectId}
+                  fieldId={`team-image-${index}`}
                 />
               </RepeatItem>
             ))}

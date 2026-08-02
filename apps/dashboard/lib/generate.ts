@@ -115,6 +115,10 @@ function unsplashImage(query: string, alt: string) {
   return { source: 'unsplash' as const, query, url: null, alt };
 }
 
+function userImage(photo: { url: string; alt: string }, fallbackAlt: string) {
+  return { source: 'user_upload' as const, query: null, url: photo.url, alt: photo.alt || fallbackAlt };
+}
+
 /** Construit un site complet et valide à partir du brief. */
 export function generateSiteFromBrief(brief: Brief): SiteSchema {
   const seed = seedFrom(`${brief.businessName}|${brief.category}|${brief.sector}`);
@@ -124,6 +128,14 @@ export function generateSiteFromBrief(brief: Brief): SiteSchema {
   const sectorWords = brief.sector.replace(/-/g, ' ');
   const city = brief.contact.address.split(',').slice(-2, -1)[0]?.trim() || 'Cotonou';
 
+  // Les photos de l'utilisateur priment sur la banque d'images : la première
+  // porte l'accueil, le reste alimente la galerie. Unsplash ne comble que ce
+  // qui manque.
+  const photos = brief.photos ?? [];
+  const heroPhoto = photos[0];
+  const galleryPhotos = photos.slice(1).length > 0 ? photos.slice(1) : photos;
+  const galleryCount = category === 'portfolio' ? 6 : 4;
+
   const sections: SiteSections = {
     hero: {
       visible: true,
@@ -131,7 +143,9 @@ export function generateSiteFromBrief(brief: Brief): SiteSchema {
       subheadline: brief.description.split(/(?<=\.)\s+/)[0]?.slice(0, 155) || null,
       ctaText: CTA[category],
       ctaLink: '#contact',
-      image: unsplashImage(`${sectorWords} professional`, `Illustration — ${sectorWords}`),
+      image: heroPhoto
+        ? userImage(heroPhoto, `${brief.businessName} — ${sectorWords}`)
+        : unsplashImage(`${sectorWords} professional`, `Illustration — ${sectorWords}`),
     },
 
     about: {
@@ -160,9 +174,12 @@ export function generateSiteFromBrief(brief: Brief): SiteSchema {
       visible: true,
       title: category === 'portfolio' ? 'Sélection de travaux' : 'Nos réalisations',
       layout: category === 'portfolio' ? 'masonry' : 'grid',
-      images: Array.from({ length: category === 'portfolio' ? 6 : 4 }, (_, index) =>
-        unsplashImage(`${sectorWords} work ${index + 1}`, `Réalisation ${index + 1}`),
-      ),
+      images:
+        galleryPhotos.length > 0
+          ? galleryPhotos.map((photo, index) => userImage(photo, `Réalisation ${index + 1}`))
+          : Array.from({ length: galleryCount }, (_, index) =>
+              unsplashImage(`${sectorWords} work ${index + 1}`, `Réalisation ${index + 1}`),
+            ),
     },
 
     testimonials: {

@@ -26,11 +26,18 @@ interface State {
   /** Historique de versions par projet, du plus récent au plus ancien. */
   history: Record<string, SiteSchema[]>;
   hydrated: boolean;
+  /**
+   * Renseigné quand l'écriture dans localStorage échoue — en pratique le
+   * quota (~5 Mo) dépassé par les photos stockées en data URL tant que
+   * Supabase Storage n'est pas branché. Échouer en silence ferait perdre
+   * son travail à l'utilisateur sans qu'il comprenne pourquoi.
+   */
+  storageWarning: string | null;
 }
 
 const SEED: SiteSchema[] = [exampleSite as SiteSchema, portfolioSite as SiteSchema];
 
-let state: State = { projects: SEED, history: {}, hydrated: false };
+let state: State = { projects: SEED, history: {}, hydrated: false, storageWarning: null };
 
 const listeners = new Set<() => void>();
 
@@ -45,9 +52,26 @@ function persist() {
       STORAGE_KEY,
       JSON.stringify({ projects: state.projects, history: state.history }),
     );
+    if (state.storageWarning) {
+      state.storageWarning = null;
+      emit();
+    }
   } catch {
-    // Quota dépassé ou navigation privée : on continue en mémoire.
+    // L'application continue de fonctionner en mémoire, mais le
+    // rafraîchissement fera tout perdre : il faut le dire.
+    const message =
+      "Espace de stockage local saturé — vos dernières photos ne survivront pas à un rafraîchissement. Elles seront envoyées normalement une fois Supabase Storage branché ; en attendant, allégez la galerie ou supprimez un projet.";
+    if (state.storageWarning !== message) {
+      state.storageWarning = message;
+      emit();
+    }
   }
+}
+
+export function dismissStorageWarning() {
+  if (!state.storageWarning) return;
+  state.storageWarning = null;
+  emit();
 }
 
 function setState(next: Partial<State>) {
@@ -64,7 +88,12 @@ export function hydrateStore() {
     if (raw) {
       const parsed = JSON.parse(raw) as Pick<State, 'projects' | 'history'>;
       if (Array.isArray(parsed.projects)) {
-        state = { projects: parsed.projects, history: parsed.history ?? {}, hydrated: true };
+        state = {
+          projects: parsed.projects,
+          history: parsed.history ?? {},
+          hydrated: true,
+          storageWarning: null,
+        };
         emit();
         return;
       }

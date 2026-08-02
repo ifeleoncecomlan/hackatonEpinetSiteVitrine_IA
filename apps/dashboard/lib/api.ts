@@ -9,6 +9,7 @@ import {
 
 import type { Brief } from './brief';
 import { generateSiteFromBrief } from './generate';
+import { processImageFile } from './images';
 
 /**
  * Couture entre le dashboard (Personne 1) et le reste de l'équipe.
@@ -56,6 +57,73 @@ export async function generateSite(brief: Brief): Promise<SiteSchema> {
   // Latence simulée : Groq répond en ~1 s, autant que la démo y ressemble.
   await wait(1400);
   return generateSiteFromBrief(brief);
+}
+
+// ── Images fournies par l'utilisateur ────────────────────────────────────
+
+export interface UploadedImage {
+  url: string;
+  width: number;
+  height: number;
+  bytes: number;
+  originalBytes: number;
+}
+
+/**
+ * Téléverse une image choisie par l'utilisateur et renvoie son URL publique.
+ *
+ * Le redimensionnement se fait toujours côté navigateur — c'est ce qui évite
+ * d'envoyer 12 Mo depuis un téléphone. Seule la destination change :
+ *
+ *   · réel  → Supabase Storage, bucket `projects`, chemin
+ *             `<projectId>/<horodatage>-<nom>` (Personne 2) ;
+ *   · mock  → une data URL, stockée telle quelle dans le JSON du projet.
+ *
+ * Dans les deux cas l'appelant reçoit une URL utilisable dans `image.url`,
+ * et le reste de l'application n'a pas à savoir laquelle des deux c'est.
+ */
+export async function uploadImage(file: File, projectId: string): Promise<UploadedImage> {
+  const processed = await processImageFile(file, { maxEdge: 1600, quality: 0.78 });
+
+  if (!USE_MOCKS) {
+    const path = `${projectId}/${Date.now()}-${file.name.replace(/[^\w.-]+/g, '-')}`;
+    const blob = await (await fetch(processed.dataUrl)).blob();
+
+    const response = await fetch(
+      `${SUPABASE_URL}/storage/v1/object/projects/${encodeURI(path)}`,
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          'Content-Type': processed.mimeType,
+          'x-upsert': 'true',
+        },
+        body: blob,
+      },
+    );
+
+    if (!response.ok) {
+      const detail = await response.text().catch(() => '');
+      throw new Error(`Le téléversement a échoué (${response.status}). ${detail}`.trim());
+    }
+
+    return {
+      url: `${SUPABASE_URL}/storage/v1/object/public/projects/${encodeURI(path)}`,
+      width: processed.width,
+      height: processed.height,
+      bytes: processed.bytes,
+      originalBytes: processed.originalBytes,
+    };
+  }
+
+  await wait(450);
+  return {
+    url: processed.dataUrl,
+    width: processed.width,
+    height: processed.height,
+    bytes: processed.bytes,
+    originalBytes: processed.originalBytes,
+  };
 }
 
 // ── Édition par prompt ───────────────────────────────────────────────────

@@ -28,6 +28,14 @@ export interface Brief {
     linkedin: string;
   };
   logoUrl: string | null;
+  /**
+   * Photos fournies par l'utilisateur.
+   *
+   * La première alimente l'accueil, les suivantes la galerie. C'est l'entrée
+   * décisive pour un artisan ou un commerce : ses réalisations valent mieux
+   * que n'importe quelle image de banque. Vide, on retombe sur Unsplash.
+   */
+  photos: { url: string; alt: string }[];
   /** Optionnel — scraping léger de palette/typo par la Personne 3. */
   inspirationUrl: string;
 }
@@ -79,6 +87,7 @@ export function emptyBrief(): Brief {
       linkedin: '',
     },
     logoUrl: null,
+    photos: [],
     inspirationUrl: '',
   };
 }
