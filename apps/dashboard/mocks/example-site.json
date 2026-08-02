@@ -1,0 +1,171 @@
+{
+  "projectId": "proj_8f3a2c1e",
+  "version": 3,
+  "createdAt": "2026-08-01T09:12:00Z",
+  "updatedAt": "2026-08-02T14:30:00Z",
+  "meta": {
+    "businessName": "Menuiserie Excellence",
+    "category": "commerce-local",
+    "sector": "artisan-bois",
+    "tagline": "Le bois sculpté avec passion depuis 2014",
+    "tone": "chaleureux-professionnel",
+    "language": "fr"
+  },
+  "theme": {
+    "paletteId": "warm-craft-04",
+    "primaryColor": "#8B5A2B",
+    "secondaryColor": "#2C1810",
+    "accentColor": "#D4A574",
+    "fontHeading": "Playfair Display",
+    "fontBody": "Inter",
+    "style": "warm-craft"
+  },
+  "templateId": "template-artisan-01",
+  "sectionOrder": ["hero", "about", "services", "gallery", "testimonials", "contact", "footer"],
+  "sections": {
+    "hero": {
+      "visible": true,
+      "headline": "Un mobilier unique, fait pour durer",
+      "subheadline": "Menuiserie artisanale sur mesure à Cotonou",
+      "ctaText": "Demander un devis",
+      "ctaLink": "#contact",
+      "image": {
+        "source": "unsplash",
+        "query": "artisan wood workshop workbench tools",
+        "url": null,
+        "alt": "Atelier de menuiserie avec établi et outils"
+      }
+    },
+    "about": {
+      "visible": true,
+      "title": "Notre savoir-faire",
+      "content": "Depuis dix ans, nous façonnons des meubles sur mesure avec des essences locales, en alliant les gestes de la tradition à des finitions résolument modernes. Chaque pièce est dessinée, assemblée et poncée dans notre atelier de Fidjrossè.",
+      "image": {
+        "source": "unsplash",
+        "query": "artisan wood workshop craftsmanship hands",
+        "url": null,
+        "alt": "Artisan travaillant le bois"
+      }
+    },
+    "services": {
+      "visible": true,
+      "title": "Nos services",
+      "items": [
+        {
+          "id": "srv_01",
+          "name": "Mobilier sur mesure",
+          "description": "Conception et fabrication de meubles adaptés à votre espace et à vos besoins.",
+          "icon": "hammer"
+        },
+        {
+          "id": "srv_02",
+          "name": "Restauration de meubles",
+          "description": "Redonnez vie à vos meubles anciens avec un savoir-faire artisanal.",
+          "icon": "sparkles"
+        },
+        {
+          "id": "srv_03",
+          "name": "Agencement intérieur",
+          "description": "Aménagement complet de cuisines, dressings et espaces de rangement.",
+          "icon": "layout"
+        }
+      ]
+    },
+    "gallery": {
+      "visible": true,
+      "title": "Nos réalisations",
+      "layout": "grid",
+      "images": [
+        {
+          "source": "unsplash",
+          "query": "custom wooden dining table solid wood",
+          "url": null,
+          "alt": "Table en bois massif sur mesure"
+        },
+        {
+          "source": "unsplash",
+          "query": "handmade wooden cabinet furniture",
+          "url": null,
+          "alt": "Meuble de rangement en bois massif"
+        },
+        {
+          "source": "unsplash",
+          "query": "wooden kitchen fitted joinery",
+          "url": null,
+          "alt": "Cuisine en bois aménagée sur mesure"
+        },
+        {
+          "source": "unsplash",
+          "query": "restored antique wooden chair",
+          "url": null,
+          "alt": "Fauteuil ancien restauré"
+        }
+      ]
+    },
+    "testimonials": {
+      "visible": true,
+      "title": "Ils nous font confiance",
+      "items": [
+        {
+          "author": "Fabrice A.",
+          "role": "Client particulier",
+          "content": "Un travail soigné et livré dans les délais, je recommande.",
+          "rating": 5
+        },
+        {
+          "author": "Sandrine K.",
+          "role": "Restauratrice",
+          "content": "Ils ont équipé toute ma salle en six semaines. Le rendu est superbe et solide.",
+          "rating": 5
+        }
+      ]
+    },
+    "team": { "visible": false },
+    "contact": {
+      "visible": true,
+      "title": "Contactez-nous",
+      "phone": "+229 01 97 00 00 00",
+      "email": "contact@menuiserie-excellence.bj",
+      "address": "Quartier Fidjrossè, Cotonou, Bénin",
+      "hours": "Lundi – Samedi, 8h – 18h",
+      "whatsapp": {
+        "enabled": true,
+        "number": "+2290197000000",
+        "prefilledMessage": "Bonjour, je souhaite un devis pour un meuble sur mesure."
+      },
+      "socials": {
+        "facebook": "https://facebook.com/menuiserieexcellence",
+        "instagram": null,
+        "linkedin": null,
+        "tiktok": null,
+        "x": null
+      },
+      "showMap": true,
+      "showForm": true
+    },
+    "footer": {
+      "visible": true,
+      "legalMentions": "Menuiserie Excellence © 2026. Tous droits réservés.",
+      "showSocials": true
+    }
+  },
+  "seo": {
+    "title": "Menuiserie Excellence — Mobilier sur mesure à Cotonou",
+    "description": "Menuiserie artisanale à Cotonou spécialisée dans le mobilier sur mesure et la restauration de meubles.",
+    "keywords": ["menuiserie", "mobilier sur mesure", "Cotonou", "artisan bois"]
+  },
+  "deployment": {
+    "provider": "wayhost",
+    "status": "live",
+    "url": "https://menuiserie-excellence.wayhost.app",
+    "deploymentId": "dpl_a8x2b9",
+    "lastDeployedAt": "2026-08-02T14:31:10Z",
+    "error": null
+  },
+  "performance": {
+    "lastCheckedAt": "2026-08-02T14:32:00Z",
+    "lighthouse": { "performance": 96, "accessibility": 94, "bestPractices": 100, "seo": 98 },
+    "coreWebVitals": { "lcpMs": 1800, "inpMs": 120, "cls": 0.02 },
+    "totalPageWeightKb": 380
+  }
+}

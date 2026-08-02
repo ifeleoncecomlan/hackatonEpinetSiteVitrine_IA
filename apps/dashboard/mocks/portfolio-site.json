@@ -1,0 +1,95 @@
+{
+  "projectId": "proj_port_6e40",
+  "version": 1,
+  "createdAt": "2026-08-02T08:05:00Z",
+  "updatedAt": "2026-08-02T08:05:00Z",
+  "meta": {
+    "businessName": "Sika Visuals",
+    "category": "portfolio",
+    "sector": "photographie",
+    "tagline": "Photographe visuel — Portraits & architecture",
+    "tone": "artistique-epure",
+    "language": "fr"
+  },
+  "theme": {
+    "paletteId": "minimal-mono-02",
+    "primaryColor": "#111111",
+    "secondaryColor": "#FFFFFF",
+    "accentColor": "#E63946",
+    "fontHeading": "Cormorant Garamond",
+    "fontBody": "Inter",
+    "style": "minimal-gallery"
+  },
+  "templateId": "template-portfolio-01",
+  "sectionOrder": ["hero", "gallery", "about", "contact", "footer"],
+  "sections": {
+    "hero": {
+      "visible": true,
+      "headline": "Sika Visuals",
+      "subheadline": "Photographe — Cotonou, Bénin",
+      "ctaText": null,
+      "ctaLink": null,
+      "image": {
+        "source": "unsplash",
+        "query": "minimal photography studio portrait light",
+        "url": null,
+        "alt": "Studio photo minimaliste"
+      }
+    },
+    "gallery": {
+      "visible": true,
+      "title": "Sélection de travaux",
+      "layout": "masonry",
+      "images": [
+        { "source": "unsplash", "query": "studio portrait black and white", "url": null, "alt": "Portrait en studio" },
+        { "source": "unsplash", "query": "modern architecture facade lines", "url": null, "alt": "Architecture moderne" },
+        { "source": "unsplash", "query": "outdoor portrait golden hour", "url": null, "alt": "Portrait en extérieur" },
+        { "source": "unsplash", "query": "concrete building geometry", "url": null, "alt": "Géométrie de béton" },
+        { "source": "unsplash", "query": "editorial fashion portrait", "url": null, "alt": "Portrait éditorial" },
+        { "source": "unsplash", "query": "staircase architecture minimal", "url": null, "alt": "Escalier minimaliste" }
+      ]
+    },
+    "about": {
+      "visible": true,
+      "title": "À propos",
+      "content": "Photographe indépendant depuis six ans, spécialisé en portrait et en architecture, basé à Cotonou. Je travaille en lumière naturelle et privilégie les cadrages simples.",
+      "image": null
+    },
+    "services": { "visible": false },
+    "testimonials": { "visible": false },
+    "contact": {
+      "visible": true,
+      "title": "Me contacter",
+      "phone": null,
+      "email": "hello@sikavisuals.com",
+      "address": null,
+      "whatsapp": { "enabled": false, "number": null, "prefilledMessage": null },
+      "socials": {
+        "facebook": null,
+        "instagram": "https://instagram.com/sikavisuals",
+        "linkedin": null,
+        "tiktok": null,
+        "x": null
+      },
+      "showMap": false,
+      "showForm": true
+    },
+    "footer": {
+      "visible": true,
+      "legalMentions": "Sika Visuals © 2026.",
+      "showSocials": true
+    }
+  },
+  "seo": {
+    "title": "Sika Visuals — Photographe portrait & architecture à Cotonou",
+    "description": "Portfolio de Sika Visuals, photographe indépendant spécialisé en portrait et architecture."
+  },
+  "deployment": {
+    "provider": "wayhost",
+    "status": "idle",
+    "url": null,
+    "deploymentId": null,
+    "lastDeployedAt": null,
+    "error": null
+  }
+}
