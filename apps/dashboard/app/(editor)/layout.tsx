@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import { RequireAuth } from '@/components/app-shell/require-auth';
 import { StorageWarning } from '@/components/app-shell/storage-warning';
 import { StoreHydrator } from '@/components/app-shell/store-hydrator';
 
@@ -12,10 +13,10 @@ import { StoreHydrator } from '@/components/app-shell/store-hydrator';
  */
 export default function EditorLayout({ children }: { children: React.ReactNode }) {
   return (
-    <>
+    <RequireAuth>
       <StoreHydrator />
       <StorageWarning />
       {children}
-    </>
+    </RequireAuth>
   );
 }

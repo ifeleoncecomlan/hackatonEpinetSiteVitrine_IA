@@ -22,9 +22,14 @@ Statuts : `à faire` · `en cours` · `fait`
 | Déploiement avec progression par étapes | fait |
 | Inspecteur JSON + validation Ajv contre le contrat | fait |
 | Persistance locale (`localStorage`) en attendant Supabase | fait |
+| Photos de l'utilisateur : dépôt, glisser, coller, réduction avant envoi | fait |
+| Landing page publique (pitch, catégories, modèles, performance) | fait |
+| Écrans de connexion et d'inscription, garde de route, menu utilisateur | fait |
 | **Brancher `lib/api.ts` sur les vraies Edge Functions** | à faire — dépend de P2 |
-| **Auth Supabase (écran de connexion, projets par utilisateur)** | à faire — dépend de P2 |
-| **Upload de logo/images vers Supabase Storage** | à faire — dépend de P2 |
+| **Brancher `lib/auth.ts` sur Supabase Auth** | à faire — dépend de P2 |
+| **Basculer `uploadImage()` sur Supabase Storage** | à faire — dépend de P2 |
+| Mot de passe oublié (le lien existe, l'écran non) | à faire — dépend de P2 |
+| Projets rattachés à l'utilisateur connecté (aujourd'hui : tous locaux) | à faire — dépend de P2 |
 | Historique de versions : écran dédié (le store le stocke déjà) | à faire — bonus |
 | Glisser-déposer pour réordonner les sections (flèches en place) | à faire — bonus |
 
@@ -33,8 +38,8 @@ Statuts : `à faire` · `en cours` · `fait`
 | Tâche | Statut |
 |---|---|
 | Tables `users`, `projects`, `project_history` | à faire |
-| Auth Supabase | à faire |
-| Storage (logos, images utilisateur) | à faire |
+| Auth Supabase — le dashboard appelle déjà `/auth/v1/token` et `/auth/v1/signup` | à faire |
+| Storage — bucket `projects`, chemin `<projectId>/<horodatage>-<nom>` | à faire |
 | Edge Function `generate-site` | à faire |
 | Edge Function `edit-site` | à faire |
 | Edge Function `extract-style` | à faire |

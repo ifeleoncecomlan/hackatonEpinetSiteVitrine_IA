@@ -6,12 +6,13 @@ import { usePathname } from 'next/navigation';
 import * as React from 'react';
 
 import { ThemeToggle } from '@/components/app-shell/theme-toggle';
+import { UserMenu } from '@/components/app-shell/user-menu';
 import { Badge } from '@/components/ui/badge';
 import { IS_MOCKED } from '@/lib/api';
 import { cn } from '@/lib/cn';
 
 const NAV = [
-  { href: '/', label: 'Mes projets', icon: LayoutGrid, exact: true },
+  { href: '/projets', label: 'Mes projets', icon: LayoutGrid, exact: true },
   { href: '/modeles', label: 'Modèles', icon: Shapes, exact: false },
 ];
 
@@ -98,6 +99,8 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
             </p>
           </div>
         )}
+
+        <UserMenu />
 
         <div className="flex items-center justify-between border-t border-line pt-3">
           <span className="text-[11px] text-ink-3">Hackathon · v0.1</span>

@@ -108,12 +108,18 @@ site-vitrine-ia/
 
 La plateforme que voit l'utilisateur.
 
-| Route | Écran |
-|---|---|
-| `/` | Tableau de bord — projets, statut de déploiement, scores |
-| `/nouveau` | Brief guidé en 4 étapes → génération du JSON |
-| `/modeles` | Galerie de templates, filtrée par catégorie |
-| `/projets/[id]` | Éditeur : contenu, design, assistant, mesures + preview live |
+| Route | Écran | Accès |
+|---|---|---|
+| `/` | Landing — pitch, catégories, modèles, performance | public |
+| `/connexion` | Connexion | public |
+| `/inscription` | Création de compte | public |
+| `/projets` | Tableau de bord — projets, statut de déploiement, scores | connecté |
+| `/nouveau` | Brief guidé en 4 étapes → génération du JSON | connecté |
+| `/modeles` | Galerie de templates, filtrée par catégorie | connecté |
+| `/projets/[id]` | Éditeur : contenu, design, assistant, mesures + preview live | connecté |
+
+Les routes « connecté » sont protégées par `RequireAuth`, qui renvoie vers
+`/connexion?next=…` et ramène ensuite à la destination visée.
 
 ### Ce qui est déjà branchable
 
@@ -128,6 +134,15 @@ et une simulation locale.
 | `extractStyleFromUrl(url)` | `POST /functions/v1/extract-style` | P2 → P3 |
 | `deploySite(site)` | `POST /functions/v1/deploy-site` | P2 → P4 |
 | `measurePerformance(site)` | `POST /functions/v1/measure-performance` | P2 → P4 |
+| `uploadImage(file, projectId)` | `POST /storage/v1/object/projects/…` | P2 |
+
+L'authentification suit la même logique, dans **`lib/auth.ts`** :
+`signIn` / `signUp` appellent `POST /auth/v1/token` et `POST /auth/v1/signup`
+(Supabase Auth) en mode réel, et ouvrent une session locale en mode maquette.
+
+> ⚠️  En mode maquette, **aucun compte n'est vérifié** : n'importe quelle
+> adresse bien formée ouvre une session. C'est un décor de démo, pas un
+> contrôle d'accès — à ne pas confondre au moment de brancher le vrai.
 
 Pour basculer : `NEXT_PUBLIC_USE_MOCKS=false` dans `.env.local`. Aucun
 composant n'a besoin d'être modifié.

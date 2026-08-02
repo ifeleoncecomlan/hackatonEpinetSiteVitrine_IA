@@ -114,7 +114,7 @@ export default function ProjectEditorPage() {
           description="Ce projet n'existe plus, ou il a été créé dans un autre navigateur — les projets sont stockés localement tant que Supabase n'est pas branché."
           action={
             <Link
-              href="/"
+              href="/projets"
               className="inline-flex h-9.5 items-center gap-2 rounded-md bg-accent px-4 text-sm font-medium text-accent-fg shadow-card transition-colors hover:bg-accent-hover"
             >
               <ArrowLeft className="h-4 w-4" />
@@ -216,7 +216,7 @@ export default function ProjectEditorPage() {
       {/* ── Barre supérieure ───────────────────────────────── */}
       <header className="z-30 flex shrink-0 flex-wrap items-center gap-3 border-b border-line bg-paper/85 px-4 py-2.5 backdrop-blur-md">
         <Link
-          href="/"
+          href="/projets"
           aria-label="Retour aux projets"
           className="grid h-8 w-8 shrink-0 place-items-center rounded-md text-ink-3 transition-colors hover:bg-surface-2 hover:text-ink"
         >
