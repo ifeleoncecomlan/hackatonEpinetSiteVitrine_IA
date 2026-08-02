@@ -1,0 +1,8 @@
+---
+// data attendu : { legalMentions? }
+const { data, businessName } = Astro.props;
+---
+
+<footer class="border-t border-black/5 py-8 text-center text-sm text-secondary/50">
+  <p>{data?.legalMentions ?? `${businessName} © ${new Date().getFullYear()}`}</p>
+</footer>

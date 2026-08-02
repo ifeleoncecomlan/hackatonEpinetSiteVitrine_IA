@@ -1,0 +1,68 @@
+{
+  "projectId": "proj_evt_2c91",
+  "meta": {
+    "businessName": "Conférence Digital Bénin 2026",
+    "category": "evenementiel",
+    "sector": "tech-evenement",
+    "tagline": "3 jours pour façonner le numérique béninois",
+    "tone": "moderne-dynamique",
+    "language": "fr"
+  },
+  "theme": {
+    "paletteId": "tech-vibrant-02",
+    "primaryColor": "#1F4E79",
+    "secondaryColor": "#0D2438",
+    "accentColor": "#F2A900",
+    "fontHeading": "Sora",
+    "fontBody": "Inter"
+  },
+  "templateId": "template-evenementiel-01",
+  "sectionOrder": ["hero", "countdown", "program", "about", "gallery", "contact", "footer"],
+  "sections": {
+    "hero": {
+      "visible": true,
+      "headline": "Conférence Digital Bénin 2026",
+      "subheadline": "12-14 Septembre  -  Cotonou",
+      "ctaText": "S'inscrire",
+      "ctaLink": "#contact"
+    },
+    "countdown": {
+      "visible": true,
+      "targetDate": "2026-09-12T09:00:00+01:00",
+      "label": "L'événement commence dans"
+    },
+    "program": {
+      "visible": true,
+      "days": [
+        {
+          "date": "2026-09-12",
+          "items": [
+            { "time": "09:00", "title": "Ouverture", "description": "Discours d'ouverture." },
+            { "time": "11:00", "title": "Panel IA & Afrique", "description": "Table ronde régionale." }
+          ]
+        }
+      ]
+    },
+    "about": {
+      "visible": true,
+      "content": "Rassemblement des acteurs du numérique ouest-africain."
+    },
+    "gallery": { "visible": false },
+    "services": { "visible": false },
+    "testimonials": { "visible": false },
+    "contact": {
+      "visible": true,
+      "email": "contact@digitalbenin2026.bj",
+      "showMap": true,
+      "address": "Palais des Congrès, Cotonou"
+    },
+    "footer": {
+      "visible": true,
+      "legalMentions": "Conférence Digital Bénin 2026 © 2026."
+    }
+  },
+  "seo": {
+    "title": "Conférence Digital Bénin 2026",
+    "description": "3 jours pour façonner le numérique béninois  -  Cotonou, 12-14 Septembre 2026."
+  }
+}

@@ -1,0 +1,49 @@
+---
+// data attendu : { title?, phone?, whatsapp?: {enabled, number, prefilledMessage?},
+//                   email?, address?, showMap?, socials?: {instagram?, ...} }
+const { data } = Astro.props;
+
+const whatsappHref = data.whatsapp?.enabled
+  ? `https://wa.me/${data.whatsapp.number.replace(/[^0-9]/g, '')}${
+      data.whatsapp.prefilledMessage ? `?text=${encodeURIComponent(data.whatsapp.prefilledMessage)}` : ''
+    }`
+  : null;
+---
+
+<section id="contact" class="max-w-4xl mx-auto px-4 py-16 md:py-24">
+  <h2 class="text-3xl font-heading font-bold mb-8 text-secondary">{data.title ?? 'Nous contacter'}</h2>
+
+  <div class="grid md:grid-cols-2 gap-8">
+    <ul class="space-y-3 text-secondary/80">
+      {data.phone && <li>📞 <a href={`tel:${data.phone}`} class="hover:text-primary">{data.phone}</a></li>}
+      {data.email && <li>✉️ <a href={`mailto:${data.email}`} class="hover:text-primary">{data.email}</a></li>}
+      {data.address && <li>📍 {data.address}</li>}
+      {whatsappHref && (
+        <li>
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-block mt-2 px-5 py-2.5 rounded-lg bg-[#25D366] text-white font-semibold text-sm"
+          >
+            Écrire sur WhatsApp
+          </a>
+        </li>
+      )}
+      {data.socials?.instagram && (
+        <li><a href={data.socials.instagram} target="_blank" rel="noopener noreferrer" class="hover:text-primary">Instagram</a></li>
+      )}
+    </ul>
+
+    {data.showMap && data.address && (
+      <div class="rounded-xl overflow-hidden h-64 bg-secondary/5">
+        <iframe
+          title="Localisation"
+          class="w-full h-full border-0"
+          loading="lazy"
+          src={`https://www.google.com/maps?q=${encodeURIComponent(data.address)}&output=embed`}
+        ></iframe>
+      </div>
+    )}
+  </div>
+</section>

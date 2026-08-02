@@ -1,0 +1,42 @@
+---
+// data attendu : { headline, subheadline?, ctaText?, ctaLink?, image? }
+const { data } = Astro.props;
+const hasImage = !!data.image?.url;
+---
+
+<section id="hero" class="relative">
+  <div class={`max-w-6xl mx-auto px-4 py-20 md:py-28 grid ${hasImage ? 'md:grid-cols-2' : ''} gap-10 items-center`}>
+    <div>
+      <h1 class="text-4xl md:text-5xl font-heading font-bold leading-tight text-secondary">
+        {data.headline}
+      </h1>
+      {data.subheadline && (
+        <p class="mt-4 text-lg text-secondary/70 max-w-xl">{data.subheadline}</p>
+      )}
+      {data.ctaText && (
+        <a
+          href={data.ctaLink ?? '#contact'}
+          class="inline-block mt-8 px-6 py-3 rounded-lg bg-primary text-white font-semibold hover:opacity-90 transition-opacity"
+        >
+          {data.ctaText}
+        </a>
+      )}
+    </div>
+
+    {hasImage && (
+      <div class="rounded-2xl overflow-hidden">
+        <!-- width/height fixes évitent le Cumulative Layout Shift (CLS),
+             cf critère Core Web Vitals de la Partie 3 du document -->
+        <img
+          src={data.image.url}
+          alt={data.image.alt ?? data.headline}
+          width="640"
+          height="480"
+          loading="eager"
+          fetchpriority="high"
+          class="w-full h-full object-cover"
+        />
+      </div>
+    )}
+  </div>
+</section>

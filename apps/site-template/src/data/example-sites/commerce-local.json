@@ -1,0 +1,82 @@
+{
+  "projectId": "proj_8f3a2c1e",
+  "version": 3,
+  "meta": {
+    "businessName": "Menuiserie Excellence",
+    "category": "commerce-local",
+    "sector": "artisan-bois",
+    "tagline": "Le bois sculpté avec passion depuis 2014",
+    "tone": "chaleureux-professionnel",
+    "language": "fr"
+  },
+  "theme": {
+    "paletteId": "warm-craft-04",
+    "primaryColor": "#8B5A2B",
+    "secondaryColor": "#2C1810",
+    "accentColor": "#D4A574",
+    "fontHeading": "Playfair Display",
+    "fontBody": "Inter"
+  },
+  "templateId": "template-artisan-01",
+  "sectionOrder": ["hero", "about", "services", "gallery", "testimonials", "contact", "footer"],
+  "sections": {
+    "hero": {
+      "visible": true,
+      "headline": "Un mobilier unique, fait pour durer",
+      "subheadline": "Menuiserie artisanale sur mesure à Cotonou",
+      "ctaText": "Demander un devis",
+      "ctaLink": "#contact",
+      "image": {
+        "source": "unsplash",
+        "url": "https://images.unsplash.com/photo-1601057687959-9b0e9d7d0f6a?w=1200",
+        "alt": "Atelier de menuiserie"
+      }
+    },
+    "about": {
+      "visible": true,
+      "title": "Notre savoir-faire",
+      "content": "Depuis 2014, Menuiserie Excellence conçoit et fabrique du mobilier sur mesure pour particuliers et professionnels à Cotonou, avec un souci du détail et des matériaux locaux de qualité."
+    },
+    "services": {
+      "visible": true,
+      "title": "Nos prestations",
+      "items": [
+        { "id": "srv_01", "name": "Mobilier sur mesure", "description": "Tables, armoires, meubles conçus selon vos besoins.", "icon": "hammer" },
+        { "id": "srv_02", "name": "Restauration de meubles", "description": "Redonnez vie à vos meubles anciens.", "icon": "sparkles" },
+        { "id": "srv_03", "name": "Agencement intérieur", "description": "Cuisines, dressings et rangements sur mesure.", "icon": "layout" }
+      ]
+    },
+    "gallery": {
+      "visible": true,
+      "title": "Nos réalisations",
+      "images": [
+        { "source": "unsplash", "url": "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=600", "alt": "Table en bois massif" },
+        { "source": "unsplash", "url": "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=600", "alt": "Armoire sur mesure" },
+        { "source": "unsplash", "url": "https://images.unsplash.com/photo-1567016432779-094069958ea5?w=600", "alt": "Cuisine en bois" }
+      ]
+    },
+    "testimonials": {
+      "visible": true,
+      "title": "Ce que disent nos clients",
+      "items": [
+        { "author": "Client particulier, Cotonou", "content": "Un travail soigné et livré dans les délais, je recommande.", "rating": 5 }
+      ]
+    },
+    "contact": {
+      "visible": true,
+      "title": "Contactez-nous",
+      "phone": "+229 XX XX XX XX",
+      "whatsapp": { "enabled": true, "number": "+229XXXXXXXX", "prefilledMessage": "Bonjour, je souhaite un devis." },
+      "address": "Zone artisanale, Cotonou, Bénin",
+      "showMap": true
+    },
+    "footer": {
+      "visible": true,
+      "legalMentions": "Menuiserie Excellence © 2026."
+    }
+  },
+  "seo": {
+    "title": "Menuiserie Excellence  -  Mobilier sur mesure à Cotonou",
+    "description": "Menuiserie artisanale à Cotonou spécialisée dans le mobilier sur mesure et la restauration de meubles."
+  }
+}

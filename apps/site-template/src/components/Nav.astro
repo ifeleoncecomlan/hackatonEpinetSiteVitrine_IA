@@ -1,0 +1,64 @@
+---
+// Nav : le seul élément vraiment interactif d'une page vitrine typique
+// (menu burger sur mobile). On reste en "vanilla JS" via une simple balise
+// balise script simple, sans framework - cohérent avec le principe "islands" d'Astro :
+// zéro JS envoyé par défaut, seulement ce qui est strictement nécessaire.
+const { site } = Astro.props;
+
+// Construit les liens de nav à partir des sections visibles qui ont un titre
+// (on évite de lier vers hero/footer, et on respecte sectionOrder)
+const navLabels: Record<string, string> = {
+  about: 'À propos',
+  services: 'Services',
+  gallery: 'Galerie',
+  testimonials: 'Avis',
+  team: 'Équipe',
+  program: 'Programme',
+  offer: 'Offre',
+  contact: 'Contact',
+};
+
+const navItems = (site.sectionOrder as string[]).filter(
+  (key: string) => navLabels[key] && site.sections[key]?.visible !== false
+);
+---
+
+<header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-black/5">
+  <div class="max-w-6xl mx-auto px-4 flex items-center justify-between h-16">
+    <a href="#" class="font-heading font-bold text-lg text-primary">
+      {site.meta.businessName}
+    </a>
+
+    <!-- Nav desktop -->
+    <ul class="hidden md:flex gap-6 text-sm font-medium">
+      {navItems.map((key) => (
+        <li><a href={`#${key}`} class="hover:text-primary transition-colors">{navLabels[key]}</a></li>
+      ))}
+    </ul>
+
+    <!-- Bouton burger mobile -->
+    <button id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" class="md:hidden p-2">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Menu mobile (caché par défaut) -->
+  <ul id="nav-mobile" class="hidden md:hidden flex-col gap-1 px-4 pb-4 text-sm font-medium">
+    {navItems.map((key) => (
+      <li><a href={`#${key}`} class="block py-2">{navLabels[key]}</a></li>
+    ))}
+  </ul>
+</header>
+
+<script>
+  // Script minimal, non-hydraté par un framework : juste un toggle de classe.
+  // C'est ce genre de choix qui garde le site à quelques Ko de JS au total.
+  const toggle = document.getElementById('nav-toggle');
+  const mobileMenu = document.getElementById('nav-mobile');
+  toggle?.addEventListener('click', () => {
+    const isOpen = mobileMenu?.classList.toggle('hidden') === false;
+    toggle.setAttribute('aria-expanded', String(isOpen));
+  });
+</script>

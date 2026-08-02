@@ -1,0 +1,22 @@
+---
+// data attendu : { title?, content, stats?: [{label, value}] }
+const { data } = Astro.props;
+---
+
+<section id="about" class="max-w-6xl mx-auto px-4 py-16 md:py-24">
+  {data.title && (
+    <h2 class="text-3xl font-heading font-bold mb-6 text-secondary">{data.title}</h2>
+  )}
+  <p class="text-lg text-secondary/80 max-w-3xl leading-relaxed">{data.content}</p>
+
+  {data.stats && data.stats.length > 0 && (
+    <div class="mt-10 grid grid-cols-2 md:grid-cols-4 gap-6">
+      {data.stats.map((stat: { label: string; value: string }) => (
+        <div class="text-center">
+          <p class="text-3xl md:text-4xl font-heading font-bold text-primary">{stat.value}</p>
+          <p class="text-sm text-secondary/60 mt-1">{stat.label}</p>
+        </div>
+      ))}
+    </div>
+  )}
+</section>

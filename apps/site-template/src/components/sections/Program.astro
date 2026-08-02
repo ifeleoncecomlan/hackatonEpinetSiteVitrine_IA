@@ -1,0 +1,29 @@
+---
+// data attendu : { days: [{date, items: [{time, title, description?}]}] }
+const { data } = Astro.props;
+
+function formatDate(iso: string) {
+  return new Date(iso).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+}
+---
+
+<section id="program" class="max-w-4xl mx-auto px-4 py-16 md:py-24">
+  <h2 class="text-3xl font-heading font-bold mb-10 text-secondary">Programme</h2>
+  <div class="space-y-10">
+    {data.days.map((day: { date: string; items: { time: string; title: string; description?: string }[] }) => (
+      <div>
+        <h3 class="font-heading font-semibold text-lg text-primary mb-4 capitalize">{formatDate(day.date)}</h3>
+        <ol class="space-y-4 border-l-2 border-primary/20 pl-6">
+          {day.items.map((item) => (
+            <li class="relative">
+              <span class="absolute -left-[27px] top-1 w-3 h-3 rounded-full bg-primary"></span>
+              <p class="text-sm text-secondary/50 font-medium">{item.time}</p>
+              <p class="font-semibold text-secondary">{item.title}</p>
+              {item.description && <p class="text-sm text-secondary/70">{item.description}</p>}
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))}
+  </div>
+</section>

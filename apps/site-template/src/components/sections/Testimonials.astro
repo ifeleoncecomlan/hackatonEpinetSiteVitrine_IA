@@ -1,0 +1,25 @@
+---
+// data attendu : { title?, items: [{author, content, rating?}] }
+const { data } = Astro.props;
+---
+
+<section id="testimonials" class="bg-primary/5 py-16 md:py-24">
+  <div class="max-w-6xl mx-auto px-4">
+    {data.title && (
+      <h2 class="text-3xl font-heading font-bold mb-10 text-secondary">{data.title}</h2>
+    )}
+    <div class="grid md:grid-cols-2 gap-6">
+      {data.items.map((t: { author: string; content: string; rating?: number }) => (
+        <blockquote class="bg-white rounded-xl p-6 shadow-sm border border-black/5">
+          {t.rating && (
+            <div class="text-accent mb-2" aria-hidden="true">
+              {'★'.repeat(t.rating)}{'☆'.repeat(5 - t.rating)}
+            </div>
+          )}
+          <p class="text-secondary/80 italic">"{t.content}"</p>
+          <footer class="mt-4 text-sm font-semibold text-secondary"> -  {t.author}</footer>
+        </blockquote>
+      ))}
+    </div>
+  </div>
+</section>

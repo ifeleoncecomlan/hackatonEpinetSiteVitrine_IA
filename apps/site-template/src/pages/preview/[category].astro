@@ -1,0 +1,28 @@
+---
+// Preview de test : /preview/commerce-local, /preview/evenementiel,
+// /preview/corporate, /preview/landing-page, etc.
+//
+// Objectif (cf document, section "travailler en isolation") : Personne 4
+// peut vérifier visuellement chaque catégorie sans attendre que le
+// dashboard (Personne 1) ou le moteur IA (Personne 3) soient prêts.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionRenderer from '../../components/SectionRenderer.astro';
+
+const exampleSites = import.meta.glob('../../data/example-sites/*.json', { eager: true });
+
+export function getStaticPaths() {
+  const files = import.meta.glob('../../data/example-sites/*.json', { eager: true });
+  return Object.keys(files).map((path) => {
+    const category = path.split('/').pop()!.replace('.json', '');
+    return { params: { category } };
+  });
+}
+
+const { category } = Astro.params;
+const matchingPath = Object.keys(exampleSites).find((p) => p.endsWith(`${category}.json`));
+const site = (exampleSites[matchingPath!] as any).default;
+---
+
+<BaseLayout site={site}>
+  <SectionRenderer site={site} />
+</BaseLayout>

@@ -1,0 +1,55 @@
+---
+// SectionRenderer : reçoit le JSON complet du site et affiche, dans l'ordre
+// défini par sectionOrder, chaque section dont visible !== false.
+//
+// C'est le composant qui permet à UN SEUL projet Astro de servir les 6
+// catégories du document de conception (commerce-local, corporate,
+// freelance-pro, evenementiel, landing-page, portfolio) sans dupliquer de
+// fichiers de page par catégorie : la structure vient entièrement du JSON,
+// pas du code.
+//
+// Ajouter une nouvelle section = ajouter une ligne dans SECTION_COMPONENTS
+// + créer le composant correspondant dans components/sections/.
+
+import Hero from './sections/Hero.astro';
+import About from './sections/About.astro';
+import Services from './sections/Services.astro';
+import Gallery from './sections/Gallery.astro';
+import Testimonials from './sections/Testimonials.astro';
+import Team from './sections/Team.astro';
+import Countdown from './sections/Countdown.astro';
+import Program from './sections/Program.astro';
+import Offer from './sections/Offer.astro';
+import Contact from './sections/Contact.astro';
+// Note : Footer est géré séparément dans BaseLayout.astro (toujours en
+// dernier, hors du flux normal de sectionOrder)  -  voir doc catégorie.
+
+const SECTION_COMPONENTS: Record<string, any> = {
+  hero: Hero,
+  about: About,
+  services: Services,
+  gallery: Gallery,
+  testimonials: Testimonials,
+  team: Team,
+  countdown: Countdown,
+  program: Program,
+  offer: Offer,
+  contact: Contact,
+};
+
+const { site } = Astro.props;
+const sectionOrder: string[] = site.sectionOrder ?? [];
+---
+
+{sectionOrder.map((key) => {
+  // "footer" est volontairement ignoré ici (rendu par BaseLayout)
+  if (key === 'footer') return null;
+
+  const sectionData = site.sections?.[key];
+  const isVisible = sectionData?.visible !== false;
+  const Component = SECTION_COMPONENTS[key];
+
+  if (!isVisible || !Component) return null;
+
+  return <Component data={sectionData} />;
+})}

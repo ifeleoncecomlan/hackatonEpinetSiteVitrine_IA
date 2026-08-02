@@ -1,0 +1,25 @@
+---
+// data attendu : { title?, items: [{id, name, description?, icon?}] }
+const { data } = Astro.props;
+---
+
+<section id="services" class="bg-secondary/[0.03] py-16 md:py-24">
+  <div class="max-w-6xl mx-auto px-4">
+    {data.title && (
+      <h2 class="text-3xl font-heading font-bold mb-10 text-secondary">{data.title}</h2>
+    )}
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {data.items.map((item: { id: string; name: string; description?: string }) => (
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-black/5">
+          <div class="w-10 h-10 rounded-lg bg-accent/20 mb-4 flex items-center justify-center text-accent font-bold">
+            *
+          </div>
+          <h3 class="font-heading font-semibold text-lg text-secondary">{item.name}</h3>
+          {item.description && (
+            <p class="mt-2 text-sm text-secondary/70">{item.description}</p>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

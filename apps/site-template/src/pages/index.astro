@@ -1,0 +1,15 @@
+---
+// Page de démo par défaut. En production réelle, ce fichier serait généré
+// dynamiquement au build à partir du site_json du projet (injecté par le
+// pipeline de déploiement  -  voir Partie 2 du document, "Mode fiable /
+// Architecture A"). Pour le développement en isolation (Personne 4 sans
+// attendre les autres), on charge ici un exemple statique du dossier
+// src/data/example-sites/.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionRenderer from '../components/SectionRenderer.astro';
+import site from '../data/example-sites/commerce-local.json';
+---
+
+<BaseLayout site={site}>
+  <SectionRenderer site={site} />
+</BaseLayout>

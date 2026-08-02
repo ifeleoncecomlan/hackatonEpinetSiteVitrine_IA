@@ -1,0 +1,43 @@
+---
+// data attendu : { targetDate (ISO 8601), label? }
+// C'est l'un des rares blocs qui a besoin de JS après chargement (le
+// décompte doit vivre côté client). On garde ce JS strictement localisé
+// à ce composant, sans framework  -  cohérent avec le principe "islands".
+const { data } = Astro.props;
+---
+
+<section id="countdown" class="bg-primary text-white py-12 md:py-16 text-center">
+  {data.label && <p class="text-sm uppercase tracking-wide opacity-80 mb-4">{data.label}</p>}
+  <div
+    class="flex justify-center gap-4 md:gap-8"
+    data-countdown-target={data.targetDate}
+  >
+    <div class="countdown-unit"><span class="cd-days text-3xl md:text-5xl font-heading font-bold">-</span><p class="text-xs mt-1 opacity-70">jours</p></div>
+    <div class="countdown-unit"><span class="cd-hours text-3xl md:text-5xl font-heading font-bold">-</span><p class="text-xs mt-1 opacity-70">heures</p></div>
+    <div class="countdown-unit"><span class="cd-minutes text-3xl md:text-5xl font-heading font-bold">-</span><p class="text-xs mt-1 opacity-70">min</p></div>
+    <div class="countdown-unit"><span class="cd-seconds text-3xl md:text-5xl font-heading font-bold">-</span><p class="text-xs mt-1 opacity-70">sec</p></div>
+  </div>
+</section>
+
+<script>
+  // Petit script autonome, ~15 lignes, aucune dépendance externe.
+  function initCountdown(el: HTMLElement) {
+    const target = new Date(el.dataset.countdownTarget!).getTime();
+    const daysEl = el.querySelector('.cd-days')!;
+    const hoursEl = el.querySelector('.cd-hours')!;
+    const minutesEl = el.querySelector('.cd-minutes')!;
+    const secondsEl = el.querySelector('.cd-seconds')!;
+
+    function tick() {
+      const diff = Math.max(0, target - Date.now());
+      daysEl.textContent = String(Math.floor(diff / 86400000));
+      hoursEl.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      minutesEl.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      secondsEl.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-countdown-target]').forEach(initCountdown);
+</script>

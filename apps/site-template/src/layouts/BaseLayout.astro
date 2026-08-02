@@ -1,0 +1,52 @@
+---
+import { themeToCssVariables, googleFontsUrl } from '../lib/theme';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/sections/Footer.astro';
+
+// `site` = le JSON complet validé (voir packages/schema/site-schema.json)
+const { site } = Astro.props;
+const cssVars = themeToCssVariables(site.theme);
+const fontsUrl = googleFontsUrl(site.theme);
+
+// Footer toujours rendu séparément à la fin (sauf s'il est visible: false,
+// ex: catégorie "landing-page" qui le désactive pour rester ultra-focus)
+const footerVisible = site.sections.footer?.visible !== false;
+---
+
+<!doctype html>
+<html lang={site.meta.language ?? 'fr'} style={cssVars}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- SEO : injecté depuis site.seo (voir Partie 3  -  critère Lighthouse SEO) -->
+    <title>{site.seo?.title ?? site.meta.businessName}</title>
+    <meta name="description" content={site.seo?.description ?? site.meta.tagline} />
+    <meta property="og:title" content={site.seo?.title ?? site.meta.businessName} />
+    <meta property="og:description" content={site.seo?.description ?? site.meta.tagline} />
+    <meta property="og:type" content="website" />
+
+    <!-- Chargement des 2 polices du thème uniquement, avec display=swap
+         pour ne jamais bloquer le rendu (bon pour le LCP, cf Partie 3) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={fontsUrl} />
+  </head>
+  <body class="font-body text-secondary antialiased">
+    <Nav site={site} />
+    <main>
+      <slot />
+    </main>
+    {footerVisible && <Footer data={site.sections.footer} businessName={site.meta.businessName} />}
+  </body>
+</html>
+
+<style is:global>
+  html {
+    scroll-behavior: smooth;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading), sans-serif;
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+// data attendu : { title?, members: [{name, role, image?}] }
+const { data } = Astro.props;
+---
+
+<section id="team" class="max-w-6xl mx-auto px-4 py-16 md:py-24">
+  {data.title && (
+    <h2 class="text-3xl font-heading font-bold mb-10 text-secondary">{data.title}</h2>
+  )}
+  <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-8">
+    {data.members.map((m: { name: string; role: string; image?: { url: string } }) => (
+      <div class="text-center">
+        {m.image?.url && (
+          <img
+            src={m.image.url}
+            alt={m.name}
+            width="200"
+            height="200"
+            loading="lazy"
+            class="w-32 h-32 mx-auto rounded-full object-cover mb-4"
+          />
+        )}
+        <p class="font-heading font-semibold text-secondary">{m.name}</p>
+        <p class="text-sm text-secondary/60">{m.role}</p>
+      </div>
+    ))}
+  </div>
+</section>
