@@ -1,0 +1,33 @@
+# dépendances
+node_modules/
+.pnp
+.pnp.js
+
+# builds
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+
+# environnement — jamais de vraies clés dans le dépôt
+.env
+.env.local
+.env.*.local
+
+# logs
+npm-debug.log*
+yarn-error.log*
+*.log
+
+# OS / éditeurs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# outillage
+.turbo/
+coverage/
+.vercel

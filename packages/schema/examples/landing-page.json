@@ -1,0 +1,75 @@
+{
+  "projectId": "proj_land_3f88",
+  "version": 1,
+  "meta": {
+    "businessName": "Studio Kanto Photographie",
+    "category": "landing-page",
+    "sector": "photographie",
+    "tagline": "Séance shooting Saint-Valentin — places limitées",
+    "tone": "moderne-urgent",
+    "language": "fr"
+  },
+
+  "theme": {
+    "paletteId": "vibrant-warm-05",
+    "primaryColor": "#C1121F",
+    "secondaryColor": "#1A1A1A",
+    "accentColor": "#FFD166",
+    "fontHeading": "Poppins",
+    "fontBody": "Inter",
+    "style": "landing-punchy"
+  },
+
+  "templateId": "template-landing-01",
+
+  "sectionOrder": ["hero", "offer", "testimonials", "contact"],
+
+  "sections": {
+    "hero": {
+      "visible": true,
+      "headline": "Immortalisez votre couple pour la Saint-Valentin",
+      "subheadline": "Séance photo professionnelle en 45 minutes, à Cotonou",
+      "ctaText": "Réserver ma séance",
+      "ctaLink": "#contact",
+      "image": {
+        "source": "user_upload",
+        "url": "https://.../hero-couple.webp",
+        "alt": "Séance photo de couple en extérieur"
+      }
+    },
+
+    "offer": {
+      "visible": true,
+      "title": "L'offre Saint-Valentin",
+      "price": "25 000 FCFA",
+      "originalPrice": "40 000 FCFA",
+      "description": "Séance de 45 minutes, 15 photos retouchées incluses, livraison sous 48h.",
+      "deadline": "2026-02-13T23:59:00+01:00",
+      "ctaText": "Je réserve maintenant"
+    },
+
+    "testimonials": {
+      "visible": true,
+      "items": [
+        { "author": "Aïcha & Karim", "content": "Des photos magnifiques, un vrai moment de complicité capturé.", "rating": 5 }
+      ]
+    },
+
+    "about": { "visible": false },
+    "services": { "visible": false },
+    "gallery": { "visible": false },
+    "footer": { "visible": false },
+
+    "contact": {
+      "visible": true,
+      "title": "Réserver ma place",
+      "whatsapp": { "enabled": true, "number": "+229XXXXXXXX", "prefilledMessage": "Bonjour, je souhaite réserver la séance Saint-Valentin." },
+      "showMap": false
+    }
+  },
+
+  "seo": {
+    "title": "Séance photo Saint-Valentin — Studio Kanto Photographie Cotonou",
+    "description": "Réservez votre séance photo de couple pour la Saint-Valentin à Cotonou, offre limitée."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "site-vitrine-ia",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Générateur de sites vitrines par IA avec déploiement automatisé, optimisé pour l'hébergement web.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @svia/dashboard",
+    "build": "npm run build --workspace @svia/dashboard",
+    "start": "npm run start --workspace @svia/dashboard",
+    "lint": "npm run lint --workspace @svia/dashboard",
+    "typecheck": "npm run typecheck --workspace @svia/dashboard",
+    "schema:check": "npm run check --workspace @svia/schema"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

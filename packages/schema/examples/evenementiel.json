@@ -1,0 +1,81 @@
+{
+  "projectId": "proj_evt_2c91",
+  "version": 1,
+  "meta": {
+    "businessName": "Conférence Digital Bénin 2026",
+    "category": "evenementiel",
+    "sector": "tech-evenement",
+    "tagline": "3 jours pour façonner le numérique béninois",
+    "tone": "moderne-dynamique",
+    "language": "fr"
+  },
+
+  "theme": {
+    "paletteId": "tech-vibrant-02",
+    "primaryColor": "#1F4E79",
+    "secondaryColor": "#0D1B2A",
+    "accentColor": "#F2A900",
+    "fontHeading": "Sora",
+    "fontBody": "Inter",
+    "style": "tech-event"
+  },
+
+  "templateId": "template-evenementiel-01",
+
+  "sectionOrder": ["hero", "countdown", "program", "about", "gallery", "contact", "footer"],
+
+  "sections": {
+    "hero": {
+      "visible": true,
+      "headline": "Conférence Digital Bénin 2026",
+      "subheadline": "12-14 Septembre — Cotonou",
+      "ctaText": "S'inscrire",
+      "ctaLink": "#contact"
+    },
+
+    "countdown": {
+      "visible": true,
+      "targetDate": "2026-09-12T09:00:00+01:00",
+      "label": "L'événement commence dans"
+    },
+
+    "program": {
+      "visible": true,
+      "title": "Programme",
+      "days": [
+        {
+          "date": "2026-09-12",
+          "items": [
+            { "time": "09:00", "title": "Ouverture", "description": "Discours d'ouverture et présentation des enjeux." },
+            { "time": "11:00", "title": "Panel IA & Afrique", "description": "Table ronde avec des experts régionaux." }
+          ]
+        }
+      ]
+    },
+
+    "about": {
+      "visible": true,
+      "title": "À propos de l'événement",
+      "content": "Un rassemblement des acteurs du numérique ouest-africain autour de l'innovation et de l'entrepreneuriat tech."
+    },
+
+    "gallery": {
+      "visible": false
+    },
+
+    "contact": {
+      "visible": true,
+      "title": "Inscription",
+      "email": "contact@digitalbenin2026.bj",
+      "showMap": true
+    },
+
+    "footer": {
+      "visible": true,
+      "legalMentions": "Conférence Digital Bénin 2026 © 2026."
+    },
+
+    "services": { "visible": false },
+    "testimonials": { "visible": false }
+  }
+}

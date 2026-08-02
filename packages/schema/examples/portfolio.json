@@ -1,0 +1,72 @@
+{
+  "projectId": "proj_port_6e40",
+  "version": 1,
+  "meta": {
+    "businessName": "Sika Visuals",
+    "category": "portfolio",
+    "sector": "photographie",
+    "tagline": "Photographe visuel — Portraits & architecture",
+    "tone": "artistique-epure",
+    "language": "fr"
+  },
+
+  "theme": {
+    "paletteId": "minimal-mono-02",
+    "primaryColor": "#111111",
+    "secondaryColor": "#FFFFFF",
+    "accentColor": "#E63946",
+    "fontHeading": "Cormorant Garamond",
+    "fontBody": "Inter",
+    "style": "minimal-gallery"
+  },
+
+  "templateId": "template-portfolio-01",
+
+  "sectionOrder": ["hero", "gallery", "about", "contact", "footer"],
+
+  "sections": {
+    "hero": {
+      "visible": true,
+      "headline": "Sika Visuals",
+      "subheadline": "Photographe — Cotonou, Bénin",
+      "ctaText": null
+    },
+
+    "gallery": {
+      "visible": true,
+      "title": "Sélection de travaux",
+      "images": [
+        { "source": "user_upload", "url": "https://.../work-01.webp", "alt": "Portrait en studio" },
+        { "source": "user_upload", "url": "https://.../work-02.webp", "alt": "Architecture moderne" },
+        { "source": "user_upload", "url": "https://.../work-03.webp", "alt": "Portrait en extérieur" }
+      ]
+    },
+
+    "about": {
+      "visible": true,
+      "title": "À propos",
+      "content": "Photographe indépendant depuis 6 ans, spécialisé en portrait et architecture, basé à Cotonou."
+    },
+
+    "services": { "visible": false },
+    "testimonials": { "visible": false },
+
+    "contact": {
+      "visible": true,
+      "title": "Me contacter",
+      "email": "hello@sikavisuals.com",
+      "socials": { "instagram": "https://instagram.com/sikavisuals" },
+      "showMap": false
+    },
+
+    "footer": {
+      "visible": true,
+      "legalMentions": "Sika Visuals © 2026."
+    }
+  },
+
+  "seo": {
+    "title": "Sika Visuals — Photographe portrait & architecture à Cotonou",
+    "description": "Portfolio de Sika Visuals, photographe indépendant spécialisé en portrait et architecture."
+  }
+}

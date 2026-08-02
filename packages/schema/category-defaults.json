@@ -1,0 +1,26 @@
+{
+  "commerce-local": {
+    "sectionOrder": ["hero", "about", "services", "gallery", "testimonials", "contact", "footer"],
+    "emphasis": "gallery + contact rapide (WhatsApp)"
+  },
+  "corporate": {
+    "sectionOrder": ["hero", "about", "services", "testimonials", "team", "contact", "footer"],
+    "emphasis": "about + chiffres clés + équipe"
+  },
+  "freelance-pro": {
+    "sectionOrder": ["hero", "about", "services", "testimonials", "gallery", "contact", "footer"],
+    "emphasis": "expertise + témoignages"
+  },
+  "evenementiel": {
+    "sectionOrder": ["hero", "countdown", "program", "about", "gallery", "contact", "footer"],
+    "emphasis": "countdown + programme, sections courtes"
+  },
+  "landing-page": {
+    "sectionOrder": ["hero", "offer", "testimonials", "contact"],
+    "emphasis": "une seule offre, un seul CTA, minimal"
+  },
+  "portfolio": {
+    "sectionOrder": ["hero", "gallery", "about", "contact", "footer"],
+    "emphasis": "galerie dominante, texte minimal"
+  }
+}

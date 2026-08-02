@@ -1,0 +1,90 @@
+[
+  {
+    "id": "warm-craft-04",
+    "name": "Artisan chaleureux",
+    "primaryColor": "#8B5A2B",
+    "secondaryColor": "#2C1810",
+    "accentColor": "#D4A574",
+    "fontHeading": "Playfair Display",
+    "fontBody": "Inter",
+    "style": "warm-craft",
+    "suitedFor": ["commerce-local", "freelance-pro"]
+  },
+  {
+    "id": "corporate-blue-01",
+    "name": "Corporate confiance",
+    "primaryColor": "#1F4E79",
+    "secondaryColor": "#0D2438",
+    "accentColor": "#C9A227",
+    "fontHeading": "Libre Franklin",
+    "fontBody": "Inter",
+    "style": "corporate-clean",
+    "suitedFor": ["corporate", "freelance-pro"]
+  },
+  {
+    "id": "professional-slate-03",
+    "name": "Ardoise professionnelle",
+    "primaryColor": "#2B2D42",
+    "secondaryColor": "#8D99AE",
+    "accentColor": "#B08968",
+    "fontHeading": "Playfair Display",
+    "fontBody": "Source Sans Pro",
+    "style": "professional-elegant",
+    "suitedFor": ["freelance-pro", "corporate"]
+  },
+  {
+    "id": "tech-vibrant-02",
+    "name": "Tech vibrant",
+    "primaryColor": "#1F4E79",
+    "secondaryColor": "#12263A",
+    "accentColor": "#F2A900",
+    "fontHeading": "Sora",
+    "fontBody": "Inter",
+    "style": "tech-modern",
+    "suitedFor": ["evenementiel", "corporate"]
+  },
+  {
+    "id": "vibrant-warm-05",
+    "name": "Punch conversion",
+    "primaryColor": "#C1121F",
+    "secondaryColor": "#1A1A1A",
+    "accentColor": "#FFD166",
+    "fontHeading": "Poppins",
+    "fontBody": "Inter",
+    "style": "landing-punchy",
+    "suitedFor": ["landing-page", "evenementiel"]
+  },
+  {
+    "id": "minimal-mono-02",
+    "name": "Minimal monochrome",
+    "primaryColor": "#111111",
+    "secondaryColor": "#FFFFFF",
+    "accentColor": "#E63946",
+    "fontHeading": "Cormorant Garamond",
+    "fontBody": "Inter",
+    "style": "minimal-gallery",
+    "suitedFor": ["portfolio", "freelance-pro"]
+  },
+  {
+    "id": "terracotta-sud-06",
+    "name": "Terracotta du Sud",
+    "primaryColor": "#9C4221",
+    "secondaryColor": "#2D1B14",
+    "accentColor": "#E9C46A",
+    "fontHeading": "Fraunces",
+    "fontBody": "Inter",
+    "style": "warm-editorial",
+    "suitedFor": ["commerce-local", "portfolio"]
+  },
+  {
+    "id": "green-nature-07",
+    "name": "Vert naturel",
+    "primaryColor": "#2D6A4F",
+    "secondaryColor": "#1B4332",
+    "accentColor": "#F4A261",
+    "fontHeading": "Bricolage Grotesque",
+    "fontBody": "Inter",
+    "style": "organic-fresh",
+    "suitedFor": ["commerce-local", "corporate"]
+  }
+]

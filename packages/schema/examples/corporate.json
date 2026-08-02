@@ -1,0 +1,98 @@
+{
+  "projectId": "proj_corp_5b71",
+  "version": 1,
+  "meta": {
+    "businessName": "Galance Consulting",
+    "category": "corporate",
+    "sector": "conseil-entreprise",
+    "tagline": "Votre partenaire stratégique pour la croissance",
+    "tone": "professionnel-rassurant",
+    "language": "fr"
+  },
+
+  "theme": {
+    "paletteId": "corporate-blue-01",
+    "primaryColor": "#1F4E79",
+    "secondaryColor": "#0D2438",
+    "accentColor": "#C9A227",
+    "fontHeading": "Libre Franklin",
+    "fontBody": "Inter",
+    "style": "corporate-clean"
+  },
+
+  "templateId": "template-corporate-01",
+
+  "sectionOrder": ["hero", "about", "services", "testimonials", "team", "contact", "footer"],
+
+  "sections": {
+    "hero": {
+      "visible": true,
+      "headline": "Accompagner les entreprises vers l'excellence",
+      "subheadline": "Conseil en stratégie, finance et transformation digitale",
+      "ctaText": "Prendre rendez-vous",
+      "ctaLink": "#contact",
+      "image": {
+        "source": "unsplash",
+        "query": "business consulting office meeting",
+        "alt": "Réunion d'équipe en entreprise"
+      }
+    },
+
+    "about": {
+      "visible": true,
+      "title": "Notre mission",
+      "content": "Depuis 8 ans, Galance Consulting accompagne les PME et grandes entreprises d'Afrique de l'Ouest dans leurs projets de croissance et de transformation.",
+      "stats": [
+        { "label": "Entreprises accompagnées", "value": "120+" },
+        { "label": "Années d'expérience", "value": "8" },
+        { "label": "Pays d'intervention", "value": "5" }
+      ]
+    },
+
+    "services": {
+      "visible": true,
+      "title": "Nos domaines d'expertise",
+      "items": [
+        { "id": "srv_01", "name": "Stratégie d'entreprise", "description": "Diagnostic, positionnement et plans de croissance.", "icon": "target" },
+        { "id": "srv_02", "name": "Structuration financière", "description": "Levée de fonds, gestion de trésorerie, reporting.", "icon": "bar-chart" },
+        { "id": "srv_03", "name": "Transformation digitale", "description": "Accompagnement dans l'adoption d'outils numériques.", "icon": "laptop" }
+      ]
+    },
+
+    "testimonials": {
+      "visible": true,
+      "items": [
+        { "author": "Directeur Général, PME agroalimentaire", "content": "Un accompagnement rigoureux qui a structuré durablement notre croissance.", "rating": 5 }
+      ]
+    },
+
+    "team": {
+      "visible": true,
+      "title": "Notre équipe dirigeante",
+      "members": [
+        { "name": "A. Galance", "role": "Fondatrice & Associée principale", "image": { "source": "user_upload", "url": "https://.../team-01.webp" } }
+      ]
+    },
+
+    "gallery": { "visible": false },
+
+    "contact": {
+      "visible": true,
+      "title": "Contactez-nous",
+      "phone": "+229 XX XX XX XX",
+      "email": "contact@galance-consulting.bj",
+      "address": "Zone commerciale, Cotonou, Bénin",
+      "showMap": true
+    },
+
+    "footer": {
+      "visible": true,
+      "legalMentions": "Galance Consulting © 2026. Tous droits réservés."
+    }
+  },
+
+  "seo": {
+    "title": "Galance Consulting — Conseil en stratégie d'entreprise à Cotonou",
+    "description": "Cabinet de conseil en stratégie, finance et transformation digitale pour entreprises ouest-africaines."
+  }
+}

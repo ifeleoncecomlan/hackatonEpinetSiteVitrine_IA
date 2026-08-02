@@ -1,0 +1,435 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://site-vitrine-ia.dev/schemas/site-schema.json",
+  "title": "SiteSchema",
+  "description": "Source de vérité d'un site vitrine généré. Contrat commun aux 4 briques du projet : dashboard (P1), backend (P2), moteur IA (P3), templates + déploiement (P4). Toute modification doit être annoncée aux 4 personnes.",
+  "type": "object",
+  "required": ["projectId", "meta", "theme", "templateId", "sectionOrder", "sections"],
+  "additionalProperties": false,
+
+  "properties": {
+    "projectId": {
+      "type": "string",
+      "pattern": "^proj_[a-z0-9_]{4,32}$",
+      "description": "Identifiant stable du projet, généré côté backend."
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Incrémenté à chaque édition validée. Sert d'ancre à l'historique de versions."
+    },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" },
+
+    "meta": {
+      "type": "object",
+      "required": ["businessName", "category", "sector"],
+      "additionalProperties": false,
+      "properties": {
+        "businessName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category": {
+          "$ref": "#/definitions/category",
+          "description": "Pilote la STRUCTURE du site : quelles sections, dans quel ordre, avec quelle emphase."
+        },
+        "sector": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Pilote le TON, le vocabulaire et les images. Ex : artisan-bois, conseil-entreprise, photographie."
+        },
+        "tagline": { "type": ["string", "null"], "maxLength": 140 },
+        "tone": { "type": ["string", "null"], "maxLength": 60 },
+        "language": { "type": "string", "enum": ["fr", "en"], "default": "fr" },
+        "logo": { "$ref": "#/definitions/image" }
+      }
+    },
+
+    "theme": {
+      "type": "object",
+      "required": ["paletteId", "primaryColor", "fontHeading", "fontBody"],
+      "additionalProperties": false,
+      "properties": {
+        "paletteId": {
+          "type": "string",
+          "description": "Identifiant d'une palette pré-approuvée (packages/schema/palettes.json). Contraindre le LLM à cette liste évite les résultats visuellement incohérents."
+        },
+        "primaryColor": { "$ref": "#/definitions/hexColor" },
+        "secondaryColor": { "$ref": "#/definitions/hexColor" },
+        "accentColor": { "$ref": "#/definitions/hexColor" },
+        "fontHeading": { "type": "string" },
+        "fontBody": { "type": "string" },
+        "style": { "type": ["string", "null"] }
+      }
+    },
+
+    "templateId": {
+      "type": "string",
+      "pattern": "^template-[a-z0-9-]+$",
+      "description": "Template Astro cible (Personne 4)."
+    },
+
+    "sectionOrder": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/sectionKey" },
+      "description": "Ordre de RENDU des sections. Prérempli depuis category-defaults.json, puis personnalisable. Attention : c'est `sections.<clé>.visible` qui fait autorité pour l'affichage — une section peut rester dans l'ordre tout en étant masquée, ce qui permet de la réactiver sans la réinsérer. Le rendu applique donc sectionOrder.filter(k => sections[k]?.visible !== false)."
+    },
+
+    "sections": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hero": { "$ref": "#/definitions/heroSection" },
+        "about": { "$ref": "#/definitions/aboutSection" },
+        "services": { "$ref": "#/definitions/servicesSection" },
+        "gallery": { "$ref": "#/definitions/gallerySection" },
+        "testimonials": { "$ref": "#/definitions/testimonialsSection" },
+        "team": { "$ref": "#/definitions/teamSection" },
+        "countdown": { "$ref": "#/definitions/countdownSection" },
+        "program": { "$ref": "#/definitions/programSection" },
+        "offer": { "$ref": "#/definitions/offerSection" },
+        "contact": { "$ref": "#/definitions/contactSection" },
+        "footer": { "$ref": "#/definitions/footerSection" }
+      }
+    },
+
+    "seo": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "maxLength": 70 },
+        "description": { "type": "string", "maxLength": 170 },
+        "keywords": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+
+    "deployment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider": { "type": "string", "enum": ["wayhost", "vercel", "none"] },
+        "status": {
+          "type": "string",
+          "enum": ["idle", "building", "deploying", "live", "failed"],
+          "default": "idle"
+        },
+        "url": { "type": ["string", "null"] },
+        "deploymentId": { "type": ["string", "null"] },
+        "lastDeployedAt": { "type": ["string", "null"], "format": "date-time" },
+        "error": { "type": ["string", "null"] }
+      }
+    },
+
+    "performance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lastCheckedAt": { "type": ["string", "null"], "format": "date-time" },
+        "lighthouse": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "performance": { "$ref": "#/definitions/score100" },
+            "accessibility": { "$ref": "#/definitions/score100" },
+            "bestPractices": { "$ref": "#/definitions/score100" },
+            "seo": { "$ref": "#/definitions/score100" }
+          }
+        },
+        "coreWebVitals": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "lcpMs": { "type": "number", "minimum": 0 },
+            "inpMs": { "type": "number", "minimum": 0 },
+            "cls": { "type": "number", "minimum": 0 }
+          }
+        },
+        "totalPageWeightKb": { "type": "number", "minimum": 0 }
+      }
+    }
+  },
+
+  "definitions": {
+    "category": {
+      "type": "string",
+      "enum": [
+        "commerce-local",
+        "corporate",
+        "freelance-pro",
+        "evenementiel",
+        "landing-page",
+        "portfolio"
+      ]
+    },
+
+    "sectionKey": {
+      "type": "string",
+      "enum": [
+        "hero",
+        "about",
+        "services",
+        "gallery",
+        "testimonials",
+        "team",
+        "countdown",
+        "program",
+        "offer",
+        "contact",
+        "footer"
+      ]
+    },
+
+    "hexColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+
+    "score100": { "type": "integer", "minimum": 0, "maximum": 100 },
+
+    "image": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "type": "string", "enum": ["user_upload", "unsplash", "generated"] },
+        "query": {
+          "type": ["string", "null"],
+          "description": "Mots-clés Unsplash produits par le LLM quand source = unsplash. L'URL est résolue côté backend."
+        },
+        "url": { "type": ["string", "null"] },
+        "alt": {
+          "type": ["string", "null"],
+          "description": "Obligatoire en pratique pour le score d'accessibilité Lighthouse."
+        }
+      }
+    },
+
+    "visible": {
+      "type": "boolean",
+      "description": "Une section non pertinente est marquée visible:false plutôt que supprimée, pour garder un schéma cohérent entre catégories."
+    },
+
+    "heroSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "visible": { "$ref": "#/definitions/visible" },
+        "headline": { "type": "string", "maxLength": 90 },
+        "subheadline": { "type": ["string", "null"], "maxLength": 160 },
+        "ctaText": { "type": ["string", "null"], "maxLength": 30 },
+        "ctaLink": { "type": ["string", "null"] },
+        "image": { "$ref": "#/definitions/image" }
+      }
+    },
+
+    "aboutSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "visible": { "$ref": "#/definitions/visible" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "image": { "$ref": "#/definitions/image" },
+        "stats": {
+          "type": "array",
+          "description": "Chiffres clés — surtout utilisé par la catégorie corporate.",
+          "items": {
+            "type": "object",
+            "required": ["label", "value"],
+            "additionalProperties": false,
+            "properties": {
+              "label": { "type": "string" },
+              "value": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+
+    "servicesSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "visible": { "$ref": "#/definitions/visible" },
+        "title": { "type": "string" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "description": { "type": ["string", "null"] },
+              "icon": {
+                "type": ["string", "null"],
+                "description": "Nom d'icône lucide (kebab-case)."
+              },
+              "price": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    },
+
+    "gallerySection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "visible": { "$ref": "#/definitions/visible" },
+        "title": { "type": "string" },
+        "layout": { "type": "string", "enum": ["grid", "masonry", "carousel"], "default": "grid" },
+        "images": { "type": "array", "items": { "$ref": "#/definitions/image" } }
+      }
+    },
+
+    "testimonialsSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "visible": { "$ref": "#/definitions/visible" },
+        "title": { "type": "string" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["author", "content"],
+            "additionalProperties": false,
+            "properties": {
+              "author": { "type": "string" },
+              "role": { "type": ["string", "null"] },
+              "content": { "type": "string" },
+              "rating": { "type": ["integer", "null"], "minimum": 1, "maximum": 5 }
+            }
+          }
+        }
+      }
+    },
+
+    "teamSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "visible": { "$ref": "#/definitions/visible" },
+        "title": { "type": "string" },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string" },
+              "role": { "type": ["string", "null"] },
+              "bio": { "type": ["string", "null"] },
+              "image": { "$ref": "#/definitions/image" }
+            }
+          }
+        }
+      }
+    },
+
+    "countdownSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "visible": { "$ref": "#/definitions/visible" },
+        "label": { "type": "string" },
+        "targetDate": { "type": "string", "format": "date-time" }
+      }
+    },
+
+    "programSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "visible": { "$ref": "#/definitions/visible" },
+        "title": { "type": "string" },
+        "days": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["date", "items"],
+            "additionalProperties": false,
+            "properties": {
+              "date": { "type": "string" },
+              "label": { "type": ["string", "null"] },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["time", "title"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "time": { "type": "string" },
+                    "title": { "type": "string" },
+                    "description": { "type": ["string", "null"] },
+                    "speaker": { "type": ["string", "null"] }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "offerSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "visible": { "$ref": "#/definitions/visible" },
+        "title": { "type": "string" },
+        "price": { "type": ["string", "null"] },
+        "originalPrice": { "type": ["string", "null"] },
+        "description": { "type": ["string", "null"] },
+        "features": { "type": "array", "items": { "type": "string" } },
+        "deadline": { "type": ["string", "null"], "format": "date-time" },
+        "ctaText": { "type": ["string", "null"] },
+        "ctaLink": { "type": ["string", "null"] }
+      }
+    },
+
+    "contactSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "visible": { "$ref": "#/definitions/visible" },
+        "title": { "type": "string" },
+        "phone": { "type": ["string", "null"] },
+        "email": { "type": ["string", "null"] },
+        "address": { "type": ["string", "null"] },
+        "hours": { "type": ["string", "null"] },
+        "whatsapp": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "number": { "type": ["string", "null"] },
+            "prefilledMessage": { "type": ["string", "null"] }
+          }
+        },
+        "socials": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "facebook": { "type": ["string", "null"] },
+            "instagram": { "type": ["string", "null"] },
+            "linkedin": { "type": ["string", "null"] },
+            "tiktok": { "type": ["string", "null"] },
+            "x": { "type": ["string", "null"] }
+          }
+        },
+        "showMap": { "type": "boolean" },
+        "showForm": { "type": "boolean" }
+      }
+    },
+
+    "footerSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "visible": { "$ref": "#/definitions/visible" },
+        "legalMentions": { "type": ["string", "null"] },
+        "showSocials": { "type": "boolean" }
+      }
+    }
+  }
+}

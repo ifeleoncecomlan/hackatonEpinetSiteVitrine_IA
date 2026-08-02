@@ -1,0 +1,81 @@
+{
+  "projectId": "proj_free_9a12",
+  "version": 1,
+  "meta": {
+    "businessName": "Me Josué AGBODJAN",
+    "category": "freelance-pro",
+    "sector": "droit-avocat",
+    "tagline": "Avocat au barreau de Cotonou — Droit des affaires",
+    "tone": "professionnel-confiant",
+    "language": "fr"
+  },
+
+  "theme": {
+    "paletteId": "professional-slate-03",
+    "primaryColor": "#2B2D42",
+    "secondaryColor": "#8D99AE",
+    "accentColor": "#B08968",
+    "fontHeading": "Playfair Display",
+    "fontBody": "Source Sans Pro",
+    "style": "professional-elegant"
+  },
+
+  "templateId": "template-freelance-01",
+
+  "sectionOrder": ["hero", "about", "services", "testimonials", "gallery", "contact", "footer"],
+
+  "sections": {
+    "hero": {
+      "visible": true,
+      "headline": "Défendre vos intérêts avec rigueur",
+      "subheadline": "Avocat spécialisé en droit des affaires et droit commercial",
+      "ctaText": "Prendre rendez-vous",
+      "ctaLink": "#contact"
+    },
+
+    "about": {
+      "visible": true,
+      "title": "Parcours",
+      "content": "Inscrit au barreau de Cotonou depuis 2015, j'accompagne entreprises et particuliers dans leurs démarches juridiques avec exigence et discrétion."
+    },
+
+    "services": {
+      "visible": true,
+      "title": "Domaines d'intervention",
+      "items": [
+        { "id": "srv_01", "name": "Droit des affaires", "description": "Création d'entreprise, contrats commerciaux, contentieux.", "icon": "briefcase" },
+        { "id": "srv_02", "name": "Droit du travail", "description": "Conseil et représentation en litiges employeur/salarié.", "icon": "users" },
+        { "id": "srv_03", "name": "Recouvrement de créances", "description": "Procédures amiables et judiciaires.", "icon": "file-text" }
+      ]
+    },
+
+    "testimonials": {
+      "visible": true,
+      "items": [
+        { "author": "Client entreprise", "content": "Un accompagnement juridique clair et efficace sur un dossier complexe.", "rating": 5 }
+      ]
+    },
+
+    "gallery": { "visible": false },
+
+    "contact": {
+      "visible": true,
+      "title": "Prendre contact",
+      "phone": "+229 XX XX XX XX",
+      "whatsapp": { "enabled": true, "number": "+229XXXXXXXX" },
+      "email": "cabinet.agbodjan@avocat.bj",
+      "address": "Cabinet, Haie Vive, Cotonou, Bénin",
+      "showMap": true
+    },
+
+    "footer": {
+      "visible": true,
+      "legalMentions": "Cabinet Me AGBODJAN © 2026. Barreau de Cotonou."
+    }
+  },
+
+  "seo": {
+    "title": "Me Josué AGBODJAN — Avocat en droit des affaires à Cotonou",
+    "description": "Cabinet d'avocat spécialisé en droit des affaires, droit du travail et recouvrement de créances à Cotonou."
+  }
+}
